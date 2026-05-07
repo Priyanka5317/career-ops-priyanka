@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Cover Letter (CVS Health Associate Data Engineer)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: letter; margin: 0; }
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.35;
+    color: #1a1a1a;
+    width: 8.5in; margin: 0 auto;
+    padding: .55in .75in; background: #fff;
+  }
+  .hdr { text-align: center; border-bottom: 1.5pt solid #1a56db; padding-bottom: 6pt; margin-bottom: 14pt; }
+  .hdr h1 { font-size: 17pt; font-weight: 700; letter-spacing: .3pt; margin-bottom: 3pt; }
+  .hdr .ct { font-size: 9.5pt; color: #444; }
+  .hdr a { color: #1a56db; text-decoration: none; }
+  .sep { margin: 0 4pt; color: #bbb; }
+  .date { margin-bottom: 10pt; }
+  .addr { margin-bottom: 10pt; }
+  .salut { margin-bottom: 8pt; }
+  p { margin-bottom: 8pt; text-align: left; }
+  .sign { margin-top: 12pt; }
+  .sign .name { font-weight: 700; }
+  @media print { body { padding: .55in .75in; } a { color: #000; } }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Priyanka Mangrulkar</h1>
+  <div class="ct">
+    Boston, MA &middot; Open to Remote / Hartford / Irving / Richardson / Buffalo Grove |
+    <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a>
+    <span class="sep">|</span>
+    <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">LinkedIn</a>
+    <span class="sep">|</span>
+    <a href="https://priyanka-m.vercel.app/ref/cvs-health-de">Portfolio</a>
+  </div>
+</div>
+
+<div class="date">May 4, 2026</div>
+
+<div class="addr">
+  CVS Health -- Data &amp; Analytics<br>
+  Associate Data Engineer (Req R0861003 family / live alt-req)<br>
+  Remote eligible &middot; Hartford CT / Richardson TX / Irving TX / Buffalo Grove IL
+</div>
+
+<div class="salut">Hi CVS Health Data Engineering team,</div>
+
+<p>The JD describes the role in three motions: build robust data pipelines for ETL processes against terabyte-to-petabyte healthcare data; implement validation and quality checks that keep 150 million individuals' records accurate and consistent; document workflows for cross-team knowledge sharing. Across two consecutive Boston co-ops I have run that exact arc on operational and Salesforce CRM datasets, with a healthcare-rigor signal that fits CVS Health's mission directly.</p>
+
+<p>The ETL muscle comes from WhoozCooking. Eight months end to end on Python plus AWS Glue plus Apache Airflow into a Redshift star-schema, with multi-source ingestion from application APIs and transactional sources, S3 raw and staged layers, DAGs with retries and watermark-based incremental loads, and SNS failure alerts. Processing latency cut 50 percent. The Redshift work translates one-to-one to GCP BigQuery or Snowflake on the columnar / partitioning / clustering side, so the GCP-preferred ramp is days, not weeks.</p>
+
+<p>The data-quality discipline the JD calls out is where I want the conversation to land. At IST Management I owned data-quality validation across 1,000+ daily Salesforce service requests through reconciliation checks, integrity rules, audit reporting, and discrepancy resolution. At WhoozCooking I added row-count assertions, null-rate alerts, and chi-squared significance tests on cohort distributions; that combination caught a Glue partition mis-write within 24 hours of deployment. CVS Health's 150-million-individual data surface is orders of magnitude bigger, but the discipline transfers: catch the issue at the integrity-rule layer, not the dashboard layer.</p>
+
+<p>On healthcare-domain rigor. I hold an issued India patent (Pulse Diagnosis System for Chronic Diseases, May 2023) for a sensor signal-classification pipeline delivering 90 percent diagnostic accuracy on chronic disease patterns. The work took 1,000+ IR sensor datasets through a C/C++ classifier validated against clinical labels. The instinct, take a half-defined healthcare data problem to a defended, shipped result, is the same one CVS Health relies on its Data Engineering org to bring at the Medicaid / claims / member-data scale.</p>
+
+<p>On the named ramp items. Bash and UNIX are coursework + Git workflow today, not production-shell-scripted; closeable in days against the existing Linux dev environment. Jenkins is gap; the CI patterns I run on the Spring 2026 LangChain analytics agent (pytest smoke tests, eval harness, version control) carry to Jenkins-style pipelines without conceptual re-learning, only configuration. Both flagged here, not buried.</p>
+
+<p>Resume attached. Portfolio at <a href="https://priyanka-m.vercel.app/ref/cvs-health-de">priyanka-m.vercel.app/ref/cvs-health-de</a>. Application closes May 6. Happy to walk through the WhoozCooking ELT loop, the IST Salesforce validation framework, or the patent prototype on a 15-minute screen share.</p>
+
+<div class="sign">
+  Thanks for reading,<br><br>
+  <span class="name">Priyanka Mangrulkar</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - CVS Caremark Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.6in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #1A56DB; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 50pt; line-height: 1.05; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #1A56DB; }
+  .s1 .hook { font-size: 16pt; line-height: 1.4; color: #334155; max-width: 7.6in; margin-bottom: 32pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #1A56DB; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Four-step motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #1A56DB; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Healthcare proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #D97706; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #1A56DB; }
+
+  /* SLIDE 4 - Toolbox grid */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .grid { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: 1.0in; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 16pt; }
+  .s4 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 16pt 18pt; display: flex; flex-direction: column; gap: 8pt; }
+  .s4 .card .cat { font-size: 9pt; color: #1A56DB; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; }
+  .s4 .card .title { font-family: Georgia, serif; font-size: 15pt; color: #0F172A; line-height: 1.2; }
+  .s4 .card .items { font-size: 9.5pt; color: #475569; line-height: 1.5; margin-top: 4pt; }
+  .s4 .card .proof { margin-top: auto; font-size: 9pt; color: #64748B; font-style: italic; border-top: 1pt dotted #CBD5E1; padding-top: 6pt; }
+
+  /* SLIDE 5 - Translation */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #1A56DB; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #1A56DB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      Client problem in.<br>
+      <em>Data-backed recommendation out.</em>
+    </div>
+    <div class="hook">
+      The role's described workflow has four steps. The work I have been running for the last eight months has the same four steps, at smaller scale and on a different domain. Six slides of how it travels.
+    </div>
+    <div class="role-line">
+      <strong>Analytic Services Analyst</strong> &middot; CVS Caremark Analytic Consulting Services
+    </div>
+    <div class="jd-echo" style="margin-top: 26pt; max-width: 8in;">
+      What the role does, in the JD's own words: gain insight into a client's business problem, formulate a data-driven approach, analyze, present back. The next five slides are the version of that I have already shipped.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-caremark</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - FOUR-STEP MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The motion in my own work</div>
+    <div class="h1">Same four steps. Different stack. Different domain. Same job.</div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      What the role values most: turning a vague client question into a defended, presentable recommendation. The diagram below is one such loop, end to end.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1 -->
+        <rect x="0" y="40" width="135" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="67.5" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Client</text>
+        <text x="67.5" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Problem</text>
+        <text x="67.5" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">VAGUE QUESTION</text>
+        <text x="67.5" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Analyst queue had</text>
+        <text x="67.5" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">churn questions</text>
+        <text x="67.5" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">piling up.</text>
+
+        <line x1="138" y1="97" x2="163" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="163,97 156,93 156,101" fill="#94A3B8"/>
+
+        <!-- Step 2 -->
+        <rect x="166" y="40" width="135" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="233.5" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Data</text>
+        <text x="233.5" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Approach</text>
+        <text x="233.5" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">FORMULATE</text>
+        <text x="233.5" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Built RAG analytics</text>
+        <text x="233.5" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">tool + Redshift</text>
+        <text x="233.5" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">semantic layer.</text>
+
+        <line x1="304" y1="97" x2="329" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="329,97 322,93 322,101" fill="#94A3B8"/>
+
+        <!-- Step 3 -->
+        <rect x="332" y="40" width="135" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="399.5" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Analysis</text>
+        <text x="399.5" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">&amp; Conclusion</text>
+        <text x="399.5" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">RIGOR</text>
+        <text x="399.5" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">SQL cohort segments</text>
+        <text x="399.5" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">+ statsmodels A/B on</text>
+        <text x="399.5" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">retention nudges.</text>
+
+        <line x1="470" y1="97" x2="495" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="495,97 488,93 488,101" fill="#94A3B8"/>
+
+        <!-- Step 4 (highlighted) -->
+        <rect x="498" y="40" width="135" height="115" rx="6" fill="#1A56DB" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="565.5" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Present to</text>
+        <text x="565.5" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Client</text>
+        <text x="565.5" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#BFDBFE" letter-spacing="1.2">RECOMMEND</text>
+        <text x="565.5" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">Retention nudge for</text>
+        <text x="565.5" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">specific cohort. Became</text>
+        <text x="565.5" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">a launch decision.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">OUTCOME AT WHOOZCOOKING</text>
+        <text x="0" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">+22 percent re-engagement, multiple cohorts.</text>
+        <text x="0" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">Recommendation became a launch decision the same week.</text>
+
+        <text x="0" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">SUPPORTING WORK</text>
+        <text x="0" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">ELT pipeline (Python, AWS Glue, Airflow, Redshift): processing latency cut 50 percent.</text>
+        <text x="0" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">Power BI semantic layer served product, marketing, finance from one source.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The CVS Caremark JD describes the role's day in four words: problem, approach, analysis, recommendation.</p>
+      <p>That is the same arc I owned at WhoozCooking, with a different stack and a different domain.</p>
+      <p class="punchline">The leverage is the framework. The domain is what changes next.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-caremark</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - HEALTHCARE PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">Healthcare adjacency, three angles</div>
+    <div class="h1">The domain is preferred. <span class="ser">Here is why I am closer than I look.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The role flags prior pharmaceutical or healthcare experience as preferred. Three projects map to that ask from three different angles: clinical, pharmaceutical, and consumer-health.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">Clinical / IP</div>
+      <div class="ttl">Pulse Diagnosis System for Chronic Diseases</div>
+      <div class="body-text">India patent (2023). End-to-end ownership from raw IR sensor capture through C/C++ classification across 1,000+ datasets. Disease correlation validated against clinical labels.</div>
+      <div class="metric">90 percent diagnostic accuracy.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Pharmaceutical</div>
+      <div class="ttl">Sleep-Aid Product Sentiment Analysis</div>
+      <div class="body-text">Python NLP pipeline on 10,000+ Walmart OTC product reviews. n-gram analysis plus TextBlob sentiment scoring tied back to SKU performance. Power BI dashboards on dose, formulation, and regional demand.</div>
+      <div class="metric">15 percent dose-formulation preference identified.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Consumer Health</div>
+      <div class="ttl">Wegmans Behavioral Demand Modeling</div>
+      <div class="body-text">Logistic regression on 1,000+ survey responses across 40+ beverage variables. Behavioral shift detection plus demographic segmentation. Executive-ready reports on post-pandemic category trends.</div>
+      <div class="metric">25 percent surge in health-centric demand.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-caremark</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - TOOLBOX -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">What is on the bench when the next client question lands</div>
+    <div class="h1">Six categories. <span class="ser">The JD's preferred stack lives in five of them.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The role lists SAS, STATA, SPSS, R, SQL, and Excel as preferred. R and Python statsmodels cover the SAS / STATA / SPSS statistical territory; SQL and Excel are direct.
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="cat">Statistical modeling</div>
+      <div class="title">R, Python statsmodels</div>
+      <div class="items">A/B testing, logistic regression, survival analysis, multinomial logit, mixed-effects. Same statistical territory as SAS / STATA / SPSS, different syntax.</div>
+      <div class="proof">WhoozCooking + Wegmans + F1 Shiny.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">SQL &amp; warehouses</div>
+      <div class="title">Multi-flavor SQL</div>
+      <div class="items">MS SQL Server, MySQL, Oracle, Redshift, Snowflake. CTEs, window functions, indexing, partitioning, query tuning. 15-table normalized DB project.</div>
+      <div class="proof">WhoozCooking + IST + E-Commerce DB.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Big Data ETL</div>
+      <div class="title">Multi-terabyte ingestion</div>
+      <div class="items">Python, AWS Glue, Apache Airflow, Redshift. End-to-end ELT with partitioning and performance tuning. Latency cut 50 percent at WhoozCooking.</div>
+      <div class="proof">WhoozCooking ELT pipeline.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">NLP &amp; AI</div>
+      <div class="title">Production sentiment + RAG</div>
+      <div class="items">Pandas, n-grams, TextBlob sentiment on 10,000+ pharmaceutical product reviews. RAG analytics assistant cut analyst ad-hoc query time 60 percent.</div>
+      <div class="proof">Sleep-aid NLP + WhoozCooking RAG.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">BI &amp; client presentation</div>
+      <div class="title">Power BI, Tableau, Excel VBA</div>
+      <div class="items">DAX semantic models, KPI dashboards, executive-ready reporting. Excel Power Query plus VBA for KPI automation. Standardized monthly leadership reporting.</div>
+      <div class="proof">IST reporting framework + WhoozCooking dashboards.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Domain crossover</div>
+      <div class="title">Healthcare-adjacent</div>
+      <div class="items">India patent on chronic-disease classification. Sleep-aid pharma NLP. Consumer-health behavior modeling. Master's at Northeastern, May 2026.</div>
+      <div class="proof">Three angles into the PBM client question.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-caremark</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - TRANSLATION -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Quant rigor written for client conversations</div>
+    <div class="h1">One source. Multiple audiences. <span class="ser">The CVS Caremark client mix in different language.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The role calls out sales, clinical, account management, finance, underwriting, and product marketing as the working stakeholders. The translation muscle below is the same muscle, different audience labels.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#1A56DB" stroke="#1A56DB"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">One Redshift</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">semantic layer</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Sales</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Client growth + retention</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Account Management</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Client SLA + reporting</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Clinical</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Outcomes + adherence</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Product Marketing</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Positioning + demand</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Finance</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">LTV, ROI, forecasting</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Underwriting</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Risk + pricing</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance all read the same Power BI semantic layer in monthly business reviews. KPI definitions (LTV, retention, ARPU) lived in one place; same numbers showed up everywhere; "two truths" debates went away.</p>
+      <p><strong>IST Management, six months.</strong> 1,000+ daily Salesforce service-request tickets, data quality and audit reporting, reconciliation logic. Same translation motion at a different scale: operational stakeholders, structured findings, recommendations.</p>
+      <p class="pull">Pick the metric owner per metric. That saves more meetings than any modeling decision.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-caremark</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #1A56DB; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Where I am, what I bring beyond the stack, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      The role wants someone analytical, fast-paced, and client-fluent. The deck so far is the version of that I bring. The rest is logistics.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to remote, which the role supports cleanly (Work at Home, Illinois). M.S. Information Systems, Northeastern, May 2026. B.E. Computer Electronics and Telecommunication, Pune.</p>
+      </div>
+      <div class="col">
+        <h3>Beyond the stack</h3>
+        <p>2023 India patent on chronic-disease classification. Sleep-aid pharmaceutical NLP and consumer-health behavior projects on the side. The PBM domain is preferred; my portfolio sits one step away from it across three angles.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>15 minutes. Happy to walk through the WhoozCooking semantic layer, the Wegmans logistic regression, or the patent classification on a screen share. The application closes May 4; I am ready to move quickly.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp; (857) 707-9237 &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/cvs-caremark">priyanka-m.vercel.app/ref/cvs-caremark</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

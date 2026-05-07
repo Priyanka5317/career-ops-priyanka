@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - CVS Health Business Analyst (Aetna RFL) Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.5in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #1A56DB; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 44pt; line-height: 1.1; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #1A56DB; }
+  .s1 .hook { font-size: 15pt; line-height: 1.4; color: #334155; max-width: 8.5in; margin-bottom: 28pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #1A56DB; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Two-phase motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #1A56DB; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Production proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #1A56DB; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #1A56DB; }
+
+  /* SLIDE 4 - Project showcase */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .proj-grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.4in;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35in;
+  }
+  .s4 .proj-card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    border-top: 4pt solid #1A56DB;
+    padding: 14pt 20pt 16pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .s4 .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin-bottom: 12pt;
+  }
+  .s4 .chip {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .5pt;
+    color: #1A56DB;
+    background: #EFF6FF;
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    border: .5pt solid #BFDBFE;
+  }
+  .s4 .proj-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21pt;
+    color: #0F172A;
+    margin-bottom: 6pt;
+    line-height: 1.1;
+  }
+  .s4 .proj-sub {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12pt;
+  }
+  .s4 .proj-feats { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .s4 .proj-feats li {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+    padding-left: 12pt;
+    margin-bottom: 5pt;
+    position: relative;
+  }
+  .s4 .proj-feats li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6pt;
+    width: 4pt;
+    height: 4pt;
+    background: #1A56DB;
+    border-radius: 1pt;
+  }
+  .s4 .proj-artifacts {
+    margin-top: 12pt;
+    padding-top: 9pt;
+    border-top: 1pt dotted #CBD5E1;
+    font-size: 9pt;
+    color: #64748B;
+    font-style: italic;
+  }
+  .s4 .closer {
+    position: absolute;
+    bottom: .55in; left: .55in; right: .55in;
+    background: #EFF6FF;
+    border-left: 3pt solid #1A56DB;
+    padding: 12pt 16pt;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s4 .closer strong { color: #1A56DB; font-weight: 600; }
+
+  /* SLIDE 5 - Stakeholder map */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #1A56DB; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #1A56DB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      Two-phase Business Analyst.<br>
+      <em>Through the RFL re-platforming, then operational on the other side.</em>
+    </div>
+    <div class="hook">
+      Six slides on how 14 months of cross-functional KPI ownership across two Boston co-ops, plus a live platform launch I shipped Spring 2026, map onto the RFL re-platforming arc and the post-launch BI motion that follows it.
+    </div>
+    <div class="role-line">
+      <strong>Business Analyst, Aetna Resources for Living re-platforming</strong> &middot; CVS Health &middot; R0901885 &middot; Hartford CT, Remote-eligible
+    </div>
+    <div class="jd-echo" style="margin-top: 24pt; max-width: 9in;">
+      What the role does, in the JD's own words: project tracking, risk management, and executive status reporting through the RFL platform migration; operational dashboards, KPI tracking, and trends-anomalies-opportunities analysis on web and native usage post-launch.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - TWO-PHASE MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The role's two-phase shape</div>
+    <div class="h1">Migration on the left. <span class="ser">Post-launch on the right. One BA across both.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      Project plans, dependency tracking, leadership status reporting, and risk logs through go-live. Then operational dashboards, usage analytics, business intake, and process improvement on top of the new RFL platform. Same arc I have already run, in two consecutive co-ops.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Phase 1: Migration / PMO -->
+        <rect x="0" y="40" width="200" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="100" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Migration Phase</text>
+        <text x="100" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">(PMO Shape)</text>
+        <text x="100" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">PROJECT TRACKING</text>
+        <text x="100" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Integrated plans, dependencies,</text>
+        <text x="100" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">migration-readiness, risk logs,</text>
+        <text x="100" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">weekly executive status reports.</text>
+
+        <line x1="203" y1="97" x2="238" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="238,97 231,93 231,101" fill="#94A3B8"/>
+
+        <!-- Go-live moment (highlighted) -->
+        <rect x="241" y="40" width="160" height="115" rx="6" fill="#1A56DB" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="321" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">RFL</text>
+        <text x="321" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Go-Live</text>
+        <text x="321" y="112" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#BFDBFE" letter-spacing="1.2">PLATFORM</text>
+        <text x="321" y="128" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">Web + native, member-facing</text>
+        <text x="321" y="141" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">mental wellbeing / EAP.</text>
+
+        <line x1="404" y1="97" x2="439" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="439,97 432,93 432,101" fill="#94A3B8"/>
+
+        <!-- Phase 2: Post-launch / BI -->
+        <rect x="442" y="40" width="200" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="542" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Post-Launch Phase</text>
+        <text x="542" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">(BI Analyst Shape)</text>
+        <text x="542" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">OPERATIONAL ANALYTICS</text>
+        <text x="542" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Usage, engagement, adoption</text>
+        <text x="542" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">dashboards; trends, anomalies,</text>
+        <text x="542" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">opportunities for leadership.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">PROOF FOR PHASE 1 (MIGRATION)</text>
+        <text x="0" y="266" font-family="Calibri, sans-serif" font-size="11" fill="#475569">PodcastIQ shipped Spring 2026: Snowflake + Airflow + DBT + LangGraph platform end to end,</text>
+        <text x="0" y="282" font-family="Calibri, sans-serif" font-size="11" fill="#475569">with feature readiness, dependency, risk, and post-launch usage tracking through GA.</text>
+
+        <text x="0" y="318" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">PROOF FOR PHASE 2 (POST-LAUNCH BI)</text>
+        <text x="0" y="339" font-family="Calibri, sans-serif" font-size="11" fill="#475569">IST: Tableau + Power BI dashboards on 1,000+ daily Salesforce service requests; reporting</text>
+        <text x="0" y="355" font-family="Calibri, sans-serif" font-size="11" fill="#475569">accuracy +40 percent. WhoozCooking: Power BI semantic layer adopted by leadership.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The JD describes a two-phase BA role: own project tracking and exec reporting through the migration, then operational dashboards and KPI insight after.</p>
+      <p>Phase-1 muscle: PodcastIQ launch, end-to-end. Phase-2 muscle: 14 months of cross-functional KPI ownership at IST and WhoozCooking, on Tableau, Power BI, and Excel.</p>
+      <p class="punchline">The same person on both sides of go-live keeps context. Loss of context is the most expensive part of any migration.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - PRODUCTION PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">What I have shipped, in three categories</div>
+    <div class="h1">Operational dashboards. <span class="ser">Cross-functional KPI ownership. Healthcare-domain rigor.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD's three load-bearing asks for the BA on the RFL re-platforming team. Each card below is one of those, in production form, on real datasets and real stakeholder loops.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">Operational dashboards + reporting</div>
+      <div class="ttl">Tableau + Power BI at IST Management</div>
+      <div class="body-text">Built and maintained Tableau and Power BI operational dashboards tracking service resolution time, staff productivity, and weekly performance trends across 1,000+ daily Salesforce service requests. Standardized monthly leadership reporting framework with executive-ready summaries, variance flags, and trend narratives.</div>
+      <div class="metric">+40 percent reporting accuracy &middot; -50 percent prep time.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Cross-functional KPI ownership</div>
+      <div class="ttl">Power BI Semantic Layer at WhoozCooking</div>
+      <div class="body-text">Co-defined LTV, retention, conversion-funnel, and onboarding-adoption KPIs with product, marketing, and finance, then built a Power BI semantic layer adopted as the cross-functional source of truth in weekly business reviews. Cohort A/B testing on the onboarding flow with chi-squared significance verification.</div>
+      <div class="metric">+12 percent week-2 retention &middot; 3 product decisions.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Healthcare-domain rigor</div>
+      <div class="ttl">Issued India Patent on Chronic-Disease Classification</div>
+      <div class="body-text">Pulse Diagnosis System for Chronic Diseases (Patent No. 202321031953, May 2023). 1,000+ IR sensor datasets via Arduino UNO; signal-processing classifier in C/C++ delivering 90 percent diagnostic accuracy on chronic-disease patterns. Direct healthcare-domain depth for Aetna's mental wellbeing and EAP context.</div>
+      <div class="metric">90 percent diagnostic accuracy &middot; member-impact framing.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - PROJECT SHOWCASE -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">Portfolio projects</div>
+    <div class="h1">A live launch as the migration analogue. <span class="ser">A SQL + Power BI build for the post-launch dashboards.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      PodcastIQ is the closest single-build match to the JD's "large-scale platform launches and migrations" preferred line: a platform stood up from scratch on Snowflake, Airflow, DBT, and LangGraph. E-Commerce DB is the SQL data-modeling and Power BI dashboards build, the same shape as the JD's post-launch operational layer.
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <!-- Project 1: PodcastIQ - migration analogue -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">Snowflake</span>
+        <span class="chip">Airflow</span>
+        <span class="chip">DBT</span>
+        <span class="chip">Snowflake Cortex AI</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">Streamlit</span>
+      </div>
+      <div class="proj-title">PodcastIQ &mdash; AI Podcast Discovery Platform</div>
+      <div class="proj-sub">A live platform shipped Spring 2026 from scratch. Same launch and integration shape as the RFL re-platforming, smaller scale; tracked feature readiness, dependencies, risks, and post-launch usage through to GA.</div>
+      <ul class="proj-feats">
+        <li>End-to-end Apache Airflow ingest from YouTube Transcript API into Snowflake; DBT models for SQL transformations.</li>
+        <li>Snowflake schema with 768-dim Arctic Embed vectors; semantic search via Snowflake Cortex AI (llama3.1-405b).</li>
+        <li>Sub-5-second p95 search latency target across 12,000+ searchable segments and 10 channels.</li>
+        <li>6 LangGraph agents for cross-podcast analysis, summarization, fact-checked retrieval; Streamlit UI on top.</li>
+      </ul>
+      <div class="proj-artifacts">github.com/Priyanka5317/PodcastIQ &middot; Migration analogue &middot; Feature, dependency, risk, post-launch usage tracking.</div>
+    </div>
+
+    <!-- Project 2: E-Commerce DB & Analytics System -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">SQL Server</span>
+        <span class="chip">Oracle</span>
+        <span class="chip">Power BI (DAX)</span>
+        <span class="chip">Stored Procedures</span>
+        <span class="chip">Indexing + Partitioning</span>
+      </div>
+      <div class="proj-title">E-Commerce Database &amp; Analytics System</div>
+      <div class="proj-sub">15-table normalized relational schema with composite indexing, partitioning, stored procedures; Power BI dashboards with DAX measures for revenue, customer-segment, and inventory KPIs. Same operational-dashboard pattern the JD names for the post-launch motion.</div>
+      <ul class="proj-feats">
+        <li>15-table normalized schema for customers, products, orders, fulfillment.</li>
+        <li>Triggers and stored procedures automating ingestion, validation, transformation.</li>
+        <li>50 percent query-latency reduction on 1M+ row workloads; data freshness improved 30 percent.</li>
+        <li>Power BI semantic layer for revenue, customer-segment, and inventory KPI dashboards.</li>
+      </ul>
+      <div class="proj-artifacts">SQL data modeling &middot; Operational KPI dashboards &middot; Reusable analytical assets.</div>
+    </div>
+  </div>
+
+  <div class="closer">
+    <strong>Both repos:</strong> PodcastIQ covers the migration / launch shape the JD names as preferred; E-Commerce DB covers the SQL plus Power BI operational-dashboard pattern for the post-launch BI motion. Different halves of the same role.
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - STAKEHOLDER MAP -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Cross-functional surface</div>
+    <div class="h1">One BA in the middle. <span class="ser">Six stakeholder loops on the RFL platform.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD calls out cross-functional alignment across product, engineering, business, and leadership. The audience labels swap to fit Aetna's RFL surface: members, EAP counselors, product, engineering, compliance, and exec sponsors of the re-platforming.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#1A56DB" stroke="#1A56DB"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">Business</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">Analyst</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Members + Counselors</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Mental wellbeing / EAP users</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Product Owners</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Web + native feature roadmap</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Engineering</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Platform build + integrations</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Compliance / IT</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">HIPAA + governance</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Aetna Business</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">RFL program operations</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Exec Sponsors</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Variance + go-live narrative</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance read the same Power BI semantic layer in weekly reviews. KPI definitions lived in one place; same numbers showed up everywhere.</p>
+      <p><strong>IST Management, six months.</strong> 1,000+ daily Salesforce service-request records. Reconciliation logic, integrity rules, audit reporting; standardized monthly leadership reporting that lifted accuracy 40 percent.</p>
+      <p class="pull">Pick the metric owner per metric. That saves more meetings than any model does.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #1A56DB; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Where I am, what I bring, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      The role's two-phase shape maps cleanly onto 14 months of recent BA-flavor production work plus a Spring 2026 platform launch. The deck is the version of that fit, in 60 seconds.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to Hartford CT and remote. CVS Health is a Tier 1 H-1B sponsor (~1,800 LCAs/yr across CVS, Caremark, and Aetna) and Aetna's RFL program is a direct healthcare-domain match for me, which made it top-of-list this week.</p>
+      </div>
+      <div class="col">
+        <h3>Beyond the stack</h3>
+        <p>2023 India patent on chronic-disease classification (Patent No. 202321031953, 90 percent diagnostic accuracy) on raw IR sensor data. Same healthcare-domain rigor Aetna RFL relies on for member, EAP, and mental-wellbeing context, just at smaller scale.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>Twenty minutes on the screening call. Happy to walk through the IST operational-dashboards loop, the WhoozCooking KPI semantic layer, or the PodcastIQ launch as the migration analogue on a screen share at your convenience.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Priyanka5317/">github.com/Priyanka5317</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/cvs-health-ba-rfl">priyanka-m.vercel.app/ref/cvs-health-ba-rfl</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

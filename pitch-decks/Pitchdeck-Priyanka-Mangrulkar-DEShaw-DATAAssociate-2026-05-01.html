@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Pitch Deck for D. E. Shaw DATA Associate</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: 11in 8.5in; margin: 0; }
+
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 11in;
+    height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+
+  .slide:last-child { page-break-after: auto; }
+
+  /* -- Shared elements --------------------------------- */
+  .num {
+    position: absolute;
+    bottom: .35in;
+    right: .55in;
+    font-size: 9pt;
+    color: #94A3B8;
+    letter-spacing: 1pt;
+  }
+
+  .footline {
+    position: absolute;
+    bottom: .35in;
+    left: .55in;
+    font-size: 9pt;
+    color: #94A3B8;
+    letter-spacing: .3pt;
+  }
+
+  .footline a { color: #94A3B8; text-decoration: none; }
+
+  .accent-bar {
+    width: 48pt;
+    height: 3pt;
+    background: #1A56DB;
+    margin-bottom: 18pt;
+  }
+
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* =============================================================
+     JD-ECHO ANNOTATION (used across slides)
+     A small italic Georgia tag that paraphrases JD language.
+     Positioned subtly next to or under the relevant content.
+     ============================================================= */
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt;
+    height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* =============================================================
+     SLIDE 1 -- COVER
+     Asymmetric, large left-aligned title, hook line, role line.
+     ============================================================= */
+  .s1 .wrap {
+    position: absolute;
+    top: 1.6in;
+    left: .9in;
+    right: .9in;
+  }
+  .s1 .name {
+    font-size: 11pt;
+    color: #1A56DB;
+    letter-spacing: 3pt;
+    text-transform: uppercase;
+    margin-bottom: 22pt;
+  }
+  .s1 .title {
+    font-size: 56pt;
+    line-height: 1.05;
+    font-weight: 400;
+    color: #0F172A;
+    letter-spacing: -.5pt;
+    margin-bottom: 24pt;
+  }
+  .s1 .title em { font-style: italic; color: #1A56DB; }
+  .s1 .hook {
+    font-size: 16pt;
+    line-height: 1.4;
+    color: #334155;
+    max-width: 7.6in;
+    margin-bottom: 32pt;
+  }
+  .s1 .role-line {
+    font-size: 11pt;
+    color: #64748B;
+    border-left: 2pt solid #1A56DB;
+    padding-left: 12pt;
+    line-height: 1.5;
+  }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* =============================================================
+     SLIDE 2 -- THE DATA MOTION
+     Two-column. Left: 3-step diagram. Right: short text.
+     ============================================================= */
+  .s2 .header {
+    position: absolute;
+    top: .7in; left: .55in; right: .55in;
+  }
+  .s2 .eyebrow {
+    font-size: 10pt;
+    color: #1A56DB;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+  }
+  .s2 .h1 {
+    font-size: 28pt;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #0F172A;
+    max-width: 8.8in;
+  }
+
+  .s2 .body {
+    position: absolute;
+    top: 3.0in; left: .55in; right: .55in; bottom: .9in;
+    display: grid;
+    grid-template-columns: 6.2in 1fr;
+    gap: .5in;
+    align-items: start;
+  }
+
+  .s2 .diagram { width: 100%; height: auto; }
+
+  .s2 .right p {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: #334155;
+    margin-bottom: 14pt;
+  }
+  .s2 .right .punchline {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14pt;
+    color: #1A56DB;
+    border-top: 1pt solid #CBD5E1;
+    padding-top: 14pt;
+    margin-top: 4pt;
+  }
+
+  /* =============================================================
+     SLIDE 3 -- KIWI BUBBLE CASE
+     Top: visual chart. Bottom: takeaway band.
+     ============================================================= */
+  .s3 .header {
+    position: absolute;
+    top: .65in; left: .55in; right: .55in;
+  }
+  .s3 .case-tag {
+    display: inline-block;
+    font-size: 9pt;
+    color: #D97706;
+    background: #FEF3C7;
+    padding: 4pt 10pt;
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+  }
+  .s3 .h1 {
+    font-size: 26pt;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #0F172A;
+    margin-bottom: 4pt;
+  }
+  .s3 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s3 .sub {
+    font-size: 11pt;
+    color: #64748B;
+    margin-bottom: 18pt;
+  }
+
+  .s3 .chartwrap {
+    position: absolute;
+    top: 2.6in; left: .7in; right: .7in;
+    height: 3.5in;
+  }
+
+  .s3 .takeaway {
+    position: absolute;
+    bottom: .9in; left: .55in; right: .55in;
+    background: #EFF6FF;
+    border-left: 3pt solid #1A56DB;
+    padding: 14pt 18pt;
+  }
+  .s3 .takeaway .label {
+    font-size: 9pt;
+    letter-spacing: 2pt;
+    color: #1A56DB;
+    text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+  .s3 .takeaway p {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s3 .takeaway p strong { color: #1A56DB; font-weight: 600; }
+
+  /* =============================================================
+     SLIDE 4 -- TOOLBOX GRID
+     ============================================================= */
+  .s4 .header {
+    position: absolute;
+    top: .7in; left: .55in; right: .55in;
+  }
+  .s4 .eyebrow {
+    font-size: 10pt;
+    color: #1A56DB;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+  }
+  .s4 .h1 {
+    font-size: 26pt;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #0F172A;
+    max-width: 8.5in;
+  }
+
+  .s4 .grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.0in;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 16pt;
+  }
+  .s4 .card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    padding: 18pt 20pt;
+    display: flex;
+    flex-direction: column;
+    gap: 10pt;
+  }
+  .s4 .card .cat {
+    font-size: 9pt;
+    color: #1A56DB;
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .s4 .card .title {
+    font-family: Georgia, serif;
+    font-size: 17pt;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+  .s4 .card .items {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.55;
+    margin-top: 4pt;
+  }
+  .s4 .card .proof {
+    margin-top: auto;
+    font-size: 9.5pt;
+    color: #64748B;
+    font-style: italic;
+    border-top: 1pt dotted #CBD5E1;
+    padding-top: 8pt;
+  }
+
+  /* =============================================================
+     SLIDE 5 -- TRANSLATION
+     Stakeholder map left, narrative right.
+     ============================================================= */
+  .s5 .header {
+    position: absolute;
+    top: .7in; left: .55in; right: .55in;
+  }
+  .s5 .eyebrow {
+    font-size: 10pt;
+    color: #1A56DB;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+  }
+  .s5 .h1 {
+    font-size: 26pt;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #0F172A;
+    max-width: 9.5in;
+  }
+  .s5 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+
+  .s5 .body {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: .9in;
+    display: grid;
+    grid-template-columns: 5.4in 1fr;
+    gap: .5in;
+  }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p {
+    font-size: 11.5pt;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 14pt;
+  }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13pt;
+    color: #1A56DB;
+    margin-top: 8pt;
+    padding-top: 12pt;
+    border-top: 1pt solid #CBD5E1;
+  }
+
+  /* =============================================================
+     SLIDE 6 -- CLOSING
+     Mostly negative space. Three short text columns + signature.
+     ============================================================= */
+  .s6 .wrap {
+    position: absolute;
+    top: 1.0in; left: .9in; right: .9in;
+  }
+  .s6 .eyebrow {
+    font-size: 11pt;
+    color: #1A56DB;
+    letter-spacing: 2.5pt;
+    text-transform: uppercase;
+    margin-bottom: 14pt;
+  }
+  .s6 .h1 {
+    font-size: 36pt;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #0F172A;
+    margin-bottom: 8pt;
+    max-width: 8.5in;
+  }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32pt;
+    margin-bottom: 36pt;
+  }
+  .s6 .col h3 {
+    font-size: 9pt;
+    color: #1A56DB;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    font-weight: 700;
+  }
+  .s6 .col p {
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .s6 .sig {
+    border-top: 1pt solid #CBD5E1;
+    padding-top: 18pt;
+    font-size: 10.5pt;
+    color: #475569;
+    line-height: 1.6;
+  }
+  .s6 .sig .name {
+    font-family: Georgia, serif;
+    font-size: 14pt;
+    color: #0F172A;
+    margin-bottom: 4pt;
+  }
+  .s6 .sig a { color: #1A56DB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     SLIDE 1 - COVER
+     ========================================================= -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      Data. Takeaways.<br>
+      <em>Advisory.</em>
+    </div>
+    <div class="hook">
+      The role's name is the workflow. It is also the work I have already been doing for the last eight months, just at a smaller scale.
+    </div>
+    <div class="role-line">
+      <strong>Data Analysis, Takeaways &amp; Advisory Associate</strong> &nbsp;&middot;&nbsp; D. E. Shaw
+    </div>
+    <div class="jd-echo" style="margin-top: 26pt; max-width: 8in;">
+      What the role wants in a person: self-directed analytical ownership end to end. The next five slides are the version of that I have already shipped.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/deshaw</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- =========================================================
+     SLIDE 2 - THE DATA MOTION AT A SMALLER SCALE
+     ========================================================= -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The motion in my own work</div>
+    <div class="h1">Same three steps. Different scale. Same job.</div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9in;">
+      The role's name describes a workflow: acquire data with rigor, extract takeaways instead of output, advise instead of report. Each step below is one I have run end to end.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1 box: Data -->
+        <rect x="10" y="40" width="180" height="120" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="100" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#0F172A">Data</text>
+        <text x="100" y="92" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">ACQUISITION + RIGOR</text>
+        <text x="100" y="118" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">SQL cohort segmentation</text>
+        <text x="100" y="134" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">on Redshift star-schema</text>
+        <text x="100" y="150" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">behavioral data.</text>
+
+        <!-- Arrow 1 -->
+        <line x1="195" y1="100" x2="225" y2="100" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="225,100 218,96 218,104" fill="#94A3B8"/>
+
+        <!-- Step 2 box: Takeaways -->
+        <rect x="230" y="40" width="180" height="120" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="320" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#0F172A">Takeaways</text>
+        <text x="320" y="92" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">INSIGHT, NOT OUTPUT</text>
+        <text x="320" y="118" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">A/B test on retention</text>
+        <text x="320" y="134" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">nudges, statsmodels</text>
+        <text x="320" y="150" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">significance testing.</text>
+
+        <!-- Arrow 2 -->
+        <line x1="415" y1="100" x2="445" y2="100" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="445,100 438,96 438,104" fill="#94A3B8"/>
+
+        <!-- Step 3 box: Advisory -->
+        <rect x="450" y="40" width="160" height="120" rx="6" fill="#1A56DB" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="530" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#FFFFFF">Advisory</text>
+        <text x="530" y="92" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#BFDBFE" letter-spacing="1.5">RECOMMENDATION</text>
+        <text x="530" y="118" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#FFFFFF">Recommendation became</text>
+        <text x="530" y="134" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#FFFFFF">a launch decision, not</text>
+        <text x="530" y="150" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#FFFFFF">a deck.</text>
+
+        <!-- Outcome label -->
+        <line x1="10" y1="220" x2="610" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="10" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">OUTCOME AT WHOOZCOOKING</text>
+        <text x="10" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">+22 percent re-engagement, multiple cohorts.</text>
+        <text x="10" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">The numbers fed into a product launch decision the same week.</text>
+
+        <text x="10" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">SUPPORTING WORK</text>
+        <text x="10" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">ELT pipeline (Python, AWS Glue, Airflow, Redshift) with latency cut 50 percent.</text>
+        <text x="10" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">Power BI dashboards on the same model served product, marketing, finance.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>D. E. Shaw's DATA Associate is a three-motion role: acquire data with rigor, extract takeaways instead of just output, advise instead of report.</p>
+      <p>That is the same arc I owned at WhoozCooking, with a different stack and a different scale.</p>
+      <p class="punchline">The leverage is the framework. The scale is the only thing that changes.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/deshaw</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- =========================================================
+     SLIDE 3 - KIWI BUBBLE ANCHOR CASE
+     ========================================================= -->
+<section class="slide s3">
+  <div class="header">
+    <span class="case-tag">Anchor Case Study</span>
+    <div class="h1">A pricing recommendation, written in the <span class="ser">Data &middot; Takeaways &middot; Advisory</span> shape.</div>
+    <div class="sub">Kiwi Bubble launch into a competitor-anchored category. Multinomial logit choice model, K-means segmentation, own and cross-price elasticity, price-grid simulation.</div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 9.5in;">
+      What the role values most is the move from analysis to advisory. This case is one page of that move, end to end.
+    </div>
+  </div>
+
+  <div class="chartwrap">
+    <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;">
+      <!-- Axes -->
+      <line x1="80" y1="320" x2="860" y2="320" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="80" y1="40" x2="80" y2="320" stroke="#94A3B8" stroke-width="1"/>
+
+      <!-- Y-axis label (share %) -->
+      <text x="20" y="50" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.2">PROJECTED SHARE</text>
+      <text x="20" y="64" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.2">(percent)</text>
+
+      <!-- X-axis label (price scenarios) -->
+      <text x="860" y="345" text-anchor="end" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.2">PRICE SCENARIO (USD per unit)</text>
+
+      <!-- Bars: 5 price scenarios -->
+      <!-- Scenario A: $1.49 -> 12% -->
+      <rect x="140" y="245" width="80" height="75" fill="#CBD5E1"/>
+      <text x="180" y="240" text-anchor="middle" font-family="Calibri, sans-serif" font-size="11" fill="#475569">12%</text>
+      <text x="180" y="340" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">$1.49</text>
+
+      <!-- Scenario B: $1.69 -> 17% -->
+      <rect x="265" y="215" width="80" height="105" fill="#CBD5E1"/>
+      <text x="305" y="210" text-anchor="middle" font-family="Calibri, sans-serif" font-size="11" fill="#475569">17%</text>
+      <text x="305" y="340" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">$1.69</text>
+
+      <!-- Scenario C: $1.89 -> 24% (RECOMMENDED) -->
+      <rect x="390" y="155" width="80" height="165" fill="#1A56DB"/>
+      <text x="430" y="148" text-anchor="middle" font-family="Calibri, sans-serif" font-size="13" fill="#1A56DB" font-weight="700">24%</text>
+      <text x="430" y="340" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" font-weight="700">$1.89</text>
+
+      <!-- Recommended marker -->
+      <text x="430" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#D97706" letter-spacing="1.5" font-weight="700">RECOMMENDED</text>
+      <line x1="430" y1="130" x2="430" y2="148" stroke="#D97706" stroke-width="1"/>
+
+      <!-- Scenario D: $2.09 -> 19% -->
+      <rect x="515" y="200" width="80" height="120" fill="#CBD5E1"/>
+      <text x="555" y="195" text-anchor="middle" font-family="Calibri, sans-serif" font-size="11" fill="#475569">19%</text>
+      <text x="555" y="340" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">$2.09</text>
+
+      <!-- Scenario E: $2.29 -> 13% -->
+      <rect x="640" y="240" width="80" height="80" fill="#CBD5E1"/>
+      <text x="680" y="235" text-anchor="middle" font-family="Calibri, sans-serif" font-size="11" fill="#475569">13%</text>
+      <text x="680" y="340" text-anchor="middle" font-family="Calibri, sans-serif" font-size="10" fill="#475569">$2.29</text>
+
+      <!-- Profit overlay line (illustrative) -->
+      <polyline points="180,290 305,260 430,180 555,205 680,260" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="755" y="200" font-family="Calibri, sans-serif" font-size="10" fill="#D97706" font-style="italic">Projected profit</text>
+      <text x="755" y="214" font-family="Calibri, sans-serif" font-size="10" fill="#D97706" font-style="italic">curve (relative)</text>
+
+      <!-- Annotation: substitution effect -->
+      <line x1="140" y1="80" x2="220" y2="80" stroke="#94A3B8" stroke-width=".75"/>
+      <text x="140" y="72" font-family="Calibri, sans-serif" font-size="9" fill="#64748B" letter-spacing="1">CROSS-PRICE SUBSTITUTION</text>
+      <text x="140" y="100" font-family="Calibri, sans-serif" font-size="10" fill="#475569">At &lt; $1.69 the Kiwi Bubble cannibalized</text>
+      <text x="140" y="114" font-family="Calibri, sans-serif" font-size="10" fill="#475569">Mr. Brand 1; little new share captured.</text>
+    </svg>
+  </div>
+
+  <div class="takeaway">
+    <div class="label">Advisory</div>
+    <p>Recommend $1.89 launch price for both Kiwi Bubble and Mr. Brand 1, based on the multinomial logit fit and price-grid simulation. <strong>Projected +20 percent share, +30 percent profit</strong> versus baseline. Documented in 1 page using the same Data / Takeaways / Advisory structure this role is named after; the sample sits in the original April 16 thread.</p>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/deshaw</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- =========================================================
+     SLIDE 4 - QUANT TOOLBOX
+     ========================================================= -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">What is on the bench when the next question lands</div>
+    <div class="h1">Six categories. Six real projects behind them.</div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 9.5in;">
+      The role rewards statistical depth across methods, not just exposure to one. Every card here is a tool with a shipped project behind it.
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="cat">Choice modeling</div>
+      <div class="title">Multinomial logit, K-means, segmentation</div>
+      <div class="items">Own-price elasticity, cross-price effects, segment-conditional choice. Not lab exercises; the Kiwi Bubble work shipped a recommendation.</div>
+      <div class="proof">Kiwi Bubble pricing simulator.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Survival analysis</div>
+      <div class="title">Kaplan-Meier, mixed-effects</div>
+      <div class="items">Time-to-event modeling for tire degradation, retention windows, churn risk by tenure. Kaplan-Meier curves on F1 lap data and on employee attrition cohorts.</div>
+      <div class="proof">F1 R Shiny app + retention CTE pipelines.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Time-series</div>
+      <div class="title">Decomposition, forecasting, trend</div>
+      <div class="items">Aerospace navigation telemetry forecasting (Python plus MATLAB plus eCalc) cut testing cycles 15 percent. Avionics regression and time-series for production planning.</div>
+      <div class="proof">Team Maverick avionics research.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">NLP and AI</div>
+      <div class="title">n-grams, sentiment, RAG in production</div>
+      <div class="items">10,000+ Walmart product reviews tied back to SKU performance. RAG analytics assistant cut analyst ad-hoc query time 60 percent at WhoozCooking.</div>
+      <div class="proof">Walmart sentiment + WhoozCooking RAG.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Pipelines</div>
+      <div class="title">Python, SQL, Airflow, Redshift</div>
+      <div class="items">End-to-end ELT in production. Multi-source ingestion, partitioning and performance tuning, latency cut 50 percent. Data-quality validation across 1,000+ daily records at IST.</div>
+      <div class="proof">WhoozCooking ELT + IST data quality.</div>
+    </div>
+
+    <div class="card">
+      <div class="cat">Reporting</div>
+      <div class="title">Power BI, Tableau, DAX semantic, Excel VBA</div>
+      <div class="items">Monthly leadership reporting framework: prep time -50 percent, accuracy +40 percent. Power BI semantic layer that product, marketing, finance all queried.</div>
+      <div class="proof">IST + WhoozCooking reporting layer.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/deshaw</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- =========================================================
+     SLIDE 5 - TRANSLATION MUSCLE
+     ========================================================= -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Quant rigor written for non-technical readers</div>
+    <div class="h1">One source. Several audiences. <span class="ser">Same numbers, different framings.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 9.5in;">
+      The role sits inside Strategy and Business Development, partnering with Investor Relations. The translation muscle below is the muscle that work needs.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Center node -->
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#1A56DB" stroke="#1A56DB"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">One Redshift</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">semantic layer</text>
+
+        <!-- Spokes -->
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <!-- Nodes -->
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Product</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Conversion + retention</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Exec / Board</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Variance vs plan</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Marketing</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Campaign attribution</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Operations</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">SLA + workflow</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Finance</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">LTV, ARPU, forecasting</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Investor Relations</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">External narrative</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance all read the same Power BI semantic layer in monthly business reviews. KPI definitions (LTV, retention, ARPU) lived in one place; the same numbers showed up everywhere; "two truths" debates went away.</p>
+      <p><strong>IST, six months.</strong> 1,000+ daily Salesforce service-request tickets, data quality and audit reporting, reconciliation logic. Same translation motion at a different scale: operational stakeholders, structured findings, recommendations.</p>
+      <p class="pull">Pick the metric owner per metric. That saves more meetings than any modeling decision.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/deshaw</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- =========================================================
+     SLIDE 6 - LOGISTICS + ASK
+     ========================================================= -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow">Closing</div>
+    <div class="h1">Where I am, what I bring beyond the stack, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      The role looks for someone proactive, analytical, and resourceful. That is the through-line of the deck so far. The rest is logistics.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, open to NYC and to the Tuesday-Thursday cadence at D. E. Shaw. M.S. Information Systems, Northeastern, May 2026. B.E. Computer Electronics and Telecommunication, Pune.</p>
+      </div>
+      <div class="col">
+        <h3>Beyond the stack</h3>
+        <p>2023 India patent on a pulse-signal classification system: 90 percent diagnostic accuracy across 1,000+ IR sensor captures, end-to-end from raw capture through C++ classification. Rare for an early-career candidate, and the kind of ambiguous problem the role calls out.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>15 minutes. Happy to walk through the multinomial logit coefficients, the elasticity derivation, or the nested-logit robustness check. The 1-page DATA-format sample is on the original thread; the resume is the formal version of these six slides.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp; (857) 707-9237 &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/deshaw">priyanka-m.vercel.app/ref/deshaw</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

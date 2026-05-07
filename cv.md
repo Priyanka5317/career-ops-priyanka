@@ -38,6 +38,13 @@ mangrulkar.p@northeastern.edu | [LinkedIn](https://www.linkedin.com/in/priyanka-
 - Conducted churn analysis and A/B testing using SQL and statistical methods, delivering insights that guided product iteration and engagement strategies.
 - Delivered weekly analytical reports with clear visualizations, enabling stakeholder teams to align on performance trends and prioritize improvements.
 
+### Data Analyst Intern — IST Management Services, Boston, MA | Nov 2024 – May 2025
+
+- Owned data-quality validation for operational and Salesforce datasets supporting 1,000+ daily service requests through reconciliation checks, integrity rules, and discrepancy resolution.
+- Implemented structured validation frameworks, discrepancy detection logic, and audit reporting processes to maintain data completeness and accuracy across operational systems.
+- Automated SQL-based data extraction and KPI reporting workflows with Excel (Power Query, VBA, Macros), Google Sheets, and SQL extracts, improving accuracy by 40% and cutting manual effort by 50%.
+- Built Power BI and Tableau dashboards visualizing service resolution time, package volume, staff productivity, and weekly performance trends for managers.
+
 ### Research Analyst — Team Maverick, Pune, India | Apr 2021 – Apr 2022
 
 - Improved avionics system accuracy by 20% by analyzing telemetry and flight performance using Python and MATLAB.
@@ -48,6 +55,12 @@ mangrulkar.p@northeastern.edu | [LinkedIn](https://www.linkedin.com/in/priyanka-
 ---
 
 ## PROJECTS
+
+### PodcastIQ — AI Podcast Discovery Platform (Snowflake + Airflow + DBT + LangGraph)
+- Built end-to-end ETL pipeline on Apache Airflow ingesting transcripts from YouTube Transcript API into Snowflake; DBT models for SQL transformations across 100 podcast episodes / 12,000+ searchable 60-second segments with 15-second overlap.
+- Designed Snowflake schema for 768-dimensional Arctic Embed vector embeddings; semantic search layer using Snowflake Cortex AI (llama3.1-405b) with sub-5-second p95 latency target across 10 channels (tech, business, startups, science).
+- Orchestrated 6-agent LangGraph multi-agent system over the curated layer for cross-podcast analysis, summarization, fact-checked retrieval, and intelligent recommendations; Streamlit UI on top, MCP filesystem and web-search tools, fully version-controlled in Git.
+- Repo: https://github.com/Priyanka5317/PodcastIQ
 
 ### Pulse Diagnosis System
 - Analyzed pulse signal data to validate disease correlations, improving diagnostic accuracy to over 90%.

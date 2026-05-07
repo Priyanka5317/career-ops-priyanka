@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Cover Letter (Deloitte DE PDA)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: letter; margin: 0; }
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.35;
+    color: #1a1a1a;
+    width: 8.5in; margin: 0 auto;
+    padding: .55in .75in; background: #fff;
+  }
+  .hdr { text-align: center; border-bottom: 1.5pt solid #1a56db; padding-bottom: 6pt; margin-bottom: 14pt; }
+  .hdr h1 { font-size: 17pt; font-weight: 700; letter-spacing: .3pt; margin-bottom: 3pt; }
+  .hdr .ct { font-size: 9.5pt; color: #444; }
+  .hdr a { color: #1a56db; text-decoration: none; }
+  .sep { margin: 0 4pt; color: #bbb; }
+  .date { margin-bottom: 10pt; }
+  .addr { margin-bottom: 10pt; }
+  .salut { margin-bottom: 8pt; }
+  p { margin-bottom: 8pt; text-align: left; }
+  .sign { margin-top: 12pt; }
+  .sign .name { font-weight: 700; }
+  @media print { body { padding: .55in .75in; } a { color: #000; } }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Priyanka Mangrulkar</h1>
+  <div class="ct">
+    Boston, MA &middot; Open to Boston / NYC / DC / Atlanta / Dallas / SF |
+    <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a>
+    <span class="sep">|</span>
+    <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">LinkedIn</a>
+    <span class="sep">|</span>
+    <a href="https://priyanka-m.vercel.app/ref/deloitte-pda">Portfolio</a>
+  </div>
+</div>
+
+<div class="date">May 3, 2026</div>
+
+<div class="addr">
+  Deloitte Consulting LLP &mdash; Data &amp; Analytics, Data Engineering Practice<br>
+  Data Engineer &mdash; Project Delivery Analyst (Job ID 327271)<br>
+  Boston, MA (preferred) &middot; 46 US locations
+</div>
+
+<div class="salut">Hi Deloitte team,</div>
+
+<p>Thank you for the InviteToApply on Job 327271. The PDA Data Engineer role is the cleanest match I have seen for the production loop I have already been running. The JD describes the work in three phrases: build pipelines on AWS using Python into Snowflake; develop SQL transformations for analytics-ready datasets; and enforce data quality, observability, CI/CD, and Infrastructure-as-Code discipline on top. That is the same arc I owned end to end at WhoozCooking for the past eight months, on Redshift instead of Snowflake.</p>
+
+<p>The WhoozCooking pipeline is Python plus AWS Glue plus Apache Airflow into a Redshift star schema (fact and dim tables, distribution and sort keys for cohort and retention analytics). Multi-source ingestion, Airflow DAGs with retries and watermark-based incremental loads, S3 raw and staged layers, SNS alerts on failure. Processing time fell 50 percent end to end. On the data-quality side I added row-count assertions, null-rate checks, and chi-squared significance tests on cohort distributions; that caught a Glue partition mis-write within 24 hours of deployment. Code, DAGs, and SQL all version-controlled in Git. Snowflake and Redshift are both columnar MPP with the same SQL surface, so the warehouse swap is days, not weeks.</p>
+
+<p>On Snowflake specifically. My E-Commerce Database and Analytics System project is a 15-table normalized relational schema with composite indexing and partitioning, with Python and SQL ETL pipelines into Snowflake via triggers automating ingestion, validation, and transformation. Query latency dropped 50 percent and data freshness improved 30 percent. The exact pattern the JD calls out, "analytics-ready datasets" with "reusable assets" and "version-controlled code," is the muscle from that build.</p>
+
+<p>On the two ramp items I want to flag honestly. Terraform and CloudFormation are the named gap; I am Git-fluent and the IaC patterns sit on top of source control and CI/CD discipline I already practice, so I am budgeting weeks, not months. PySpark I have not shipped in production; the JD treats it as an alternative to Snowflake, and I am leading with the Snowflake side. Both are flagged here, not buried.</p>
+
+<p>On logistics and sponsorship. I graduate Northeastern's MS in Information Systems in May 2026 and am on F1 OPT with Deloitte as a preferred H-1B sponsor. Boston is my first choice and the lowest-friction location for the team; NYC, DC, Atlanta, Dallas, and SF all work. Happy to confirm sponsorship eligibility for the PDA cohort on the recruiter call. Resume attached. Portfolio at <a href="https://priyanka-m.vercel.app/ref/deloitte-pda">priyanka-m.vercel.app/ref/deloitte-pda</a>; happy to walk through the WhoozCooking ELT, the E-Commerce Snowflake build, or the patent prototype on a 15-minute screen share.</p>
+
+<div class="sign">
+  Thanks for reading,<br><br>
+  <span class="name">Priyanka Mangrulkar</span>
+</div>
+
+</body>
+</html>

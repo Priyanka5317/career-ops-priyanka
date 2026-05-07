@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - CCC Intelligent Solutions Data Analyst Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.5in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #1A56DB; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 44pt; line-height: 1.1; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #1A56DB; }
+  .s1 .hook { font-size: 15pt; line-height: 1.4; color: #334155; max-width: 8.5in; margin-bottom: 28pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #1A56DB; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Three-step motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #1A56DB; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Production proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #1A56DB; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #1A56DB; }
+
+  /* SLIDE 4 - Project showcase */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .proj-grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.4in;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35in;
+  }
+  .s4 .proj-card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    border-top: 4pt solid #1A56DB;
+    padding: 14pt 20pt 16pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .s4 .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin-bottom: 12pt;
+  }
+  .s4 .chip {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .5pt;
+    color: #1A56DB;
+    background: #EFF6FF;
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    border: .5pt solid #BFDBFE;
+  }
+  .s4 .proj-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21pt;
+    color: #0F172A;
+    margin-bottom: 6pt;
+    line-height: 1.1;
+  }
+  .s4 .proj-sub {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12pt;
+  }
+  .s4 .proj-feats { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .s4 .proj-feats li {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+    padding-left: 12pt;
+    margin-bottom: 5pt;
+    position: relative;
+  }
+  .s4 .proj-feats li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6pt;
+    width: 4pt;
+    height: 4pt;
+    background: #1A56DB;
+    border-radius: 1pt;
+  }
+  .s4 .proj-artifacts {
+    margin-top: 12pt;
+    padding-top: 9pt;
+    border-top: 1pt dotted #CBD5E1;
+    font-size: 9pt;
+    color: #64748B;
+    font-style: italic;
+  }
+  .s4 .closer {
+    position: absolute;
+    bottom: .55in; left: .55in; right: .55in;
+    background: #EFF6FF;
+    border-left: 3pt solid #1A56DB;
+    padding: 12pt 16pt;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s4 .closer strong { color: #1A56DB; font-weight: 600; }
+
+  /* SLIDE 5 - Translation */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #1A56DB; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #1A56DB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      Operational platform data in.<br>
+      <em>Governed analytical assets out.</em>
+    </div>
+    <div class="hook">
+      Six slides on how the production loop I have run for the past 14 months across two Boston co-ops maps to the role's central job: power CCC's auto-claims and insurance analytics with reliable SQL, dashboards, and AI tooling.
+    </div>
+    <div class="role-line">
+      <strong>Data Analyst</strong> &middot; CCC Intelligent Solutions &middot; Job 0014605 &middot; Chicago Green St (Hybrid)
+    </div>
+    <div class="jd-echo" style="margin-top: 24pt; max-width: 9in;">
+      What the role does, in the JD's own words: SQL-based analysis on platform data, Power BI / Tableau dashboards for cross-functional metrics, data-quality validation across the analytical surface, and AI data-analysis tooling on top.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/cccis</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - THREE-STEP MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The role's central job</div>
+    <div class="h1">Three motions. <span class="ser">One analytical layer for the platform.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      Operational and Salesforce data on the left. Curated, governed analytical assets in the middle. Cross-functional dashboards, ad-hoc analysis, and AI-assisted self-service on the right. Same arc I have already been running.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1 -->
+        <rect x="0" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="90" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Operational +</text>
+        <text x="90" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Salesforce Data</text>
+        <text x="90" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">SOURCES</text>
+        <text x="90" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Service requests, claims,</text>
+        <text x="90" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">platform events, behavioral</text>
+        <text x="90" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">and transactional streams.</text>
+
+        <line x1="183" y1="97" x2="218" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="218,97 211,93 211,101" fill="#94A3B8"/>
+
+        <!-- Step 2 (highlighted) -->
+        <rect x="221" y="40" width="200" height="115" rx="6" fill="#1A56DB" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="321" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Curated Analytical</text>
+        <text x="321" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Layer</text>
+        <text x="321" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#BFDBFE" letter-spacing="1.2">THE BUILD</text>
+        <text x="321" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">SQL transformations,</text>
+        <text x="321" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">DQ checks, reconciliation,</text>
+        <text x="321" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">audit reporting, governance.</text>
+
+        <line x1="424" y1="97" x2="459" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="459,97 452,93 452,101" fill="#94A3B8"/>
+
+        <!-- Step 3 -->
+        <rect x="462" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="552" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Dashboards +</text>
+        <text x="552" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">AI-Assisted Analysis</text>
+        <text x="552" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">CONSUMPTION</text>
+        <text x="552" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Power BI, Tableau, Excel;</text>
+        <text x="552" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">RAG analytics + LangChain</text>
+        <text x="552" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">agent for ad-hoc queries.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">OUTCOME AT IST MANAGEMENT</text>
+        <text x="0" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">40 percent reporting-accuracy gain. 50 percent manual-effort cut.</text>
+        <text x="0" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">Across 1,000+ daily Salesforce service requests with reconciliation, integrity rules, and audit reporting.</text>
+
+        <text x="0" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">OUTCOME AT WHOOZCOOKING</text>
+        <text x="0" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">50 percent latency cut on Glue + Airflow + Redshift ELT; A/B + chi-squared lifted retention 12%.</text>
+        <text x="0" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">RAG analytics assistant on Redshift cut analyst ad-hoc query time 60%.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The JD describes a three-motion role: SQL analysis on platform data, Power BI / Tableau dashboards for cross-functional metrics, data-quality validation across the analytical surface.</p>
+      <p>That is the same arc I have already been running. Salesforce service-request shape at IST translates one-to-one onto auto-claims platform shape at CCC.</p>
+      <p class="punchline">The leverage is the curated layer. The platform on top is what changes.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cccis</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - PRODUCTION PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">What I have shipped, in three categories</div>
+    <div class="h1">SQL + BI. <span class="ser">Data quality. AI data-analysis tools.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD's three pillars for the Data Analyst role. Each card below is one of those, in production form, with measurable outcomes and the same Microsoft / cloud / AI stack the role lists.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">SQL + BI</div>
+      <div class="ttl">Power BI on Redshift Star-Schema at WhoozCooking</div>
+      <div class="body-text">KPI-driven Power BI dashboards (DAX measures, star-schema-backed) tracking LTV, retention, conversion funnels, revenue trends. Adopted by leadership as the cross-functional source of truth for product, marketing, finance reviews. SQL-driven cohort and churn analysis with logistic regression and chi-squared significance testing.</div>
+      <div class="metric">A/B variant on onboarding lifted week-2 retention 12 percent.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Data quality + governance</div>
+      <div class="ttl">Salesforce Validation Framework at IST Management</div>
+      <div class="body-text">Owned data-quality validation across 1,000+ daily Salesforce service requests through reconciliation checks, integrity rules, discrepancy resolution, audit reporting. Catch the issue at the integrity-rule layer, not at the dashboard layer. Same shape as CCC's auto-claims platform: ticket-shape data, governance-first.</div>
+      <div class="metric">40 percent reporting-accuracy gain. 50 percent manual-effort cut.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">AI data-analysis tools</div>
+      <div class="ttl">RAG Assistant + Spring 2026 LangChain Agent</div>
+      <div class="body-text">WhoozCooking RAG analytics assistant: natural-language ad-hoc queries over Redshift, ad-hoc query time cut 60 percent. Spring 2026 LangChain plus LangGraph agent extending that with SQL safety guards (DML rejected, SELECT-only), 12-query eval harness against ground-truth SQL, pytest smoke tests, full Git version control.</div>
+      <div class="metric">Production-quality code practices applied to AI tooling.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cccis</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - PROJECT SHOWCASE -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">Portfolio projects</div>
+    <div class="h1">Two repos in the role's exact shape. <span class="ser">SQL data modeling and AI-tool production discipline.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The first card is the closest portfolio match for the JD's SQL + Power BI stack. The second is a Spring 2026 build that closes the loop on the JD's "AI data analysis tools" requirement with the production-code practices that go with it.
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <!-- Project 1: E-Commerce DB & Analytics System -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">Oracle</span>
+        <span class="chip">SQL Server</span>
+        <span class="chip">Snowflake</span>
+        <span class="chip">Python ETL</span>
+        <span class="chip">Triggers</span>
+        <span class="chip">Power BI (DAX)</span>
+      </div>
+      <div class="proj-title">E-Commerce Database &amp; Analytics System</div>
+      <div class="proj-sub">15-table normalized relational schema with composite indexing, partitioning, and stored procedures over 1M+ row workloads; Python and SQL ETL pipelines into Snowflake; Power BI semantic layer on top.</div>
+      <ul class="proj-feats">
+        <li>15-table normalized schema for customers, products, orders, fulfillment.</li>
+        <li>Triggers and stored procedures automating ingestion, validation, transformation.</li>
+        <li>50 percent query-latency reduction; data freshness improved 30 percent.</li>
+        <li>Power BI dashboards with DAX for revenue, inventory, customer-segment KPIs.</li>
+      </ul>
+      <div class="proj-artifacts">SQL data modeling &middot; ETL discipline &middot; BI semantic layer.</div>
+    </div>
+
+    <!-- Project 2: Spring 2026 Multi-Step Analytics Agent -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">LangChain</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">SQLite</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">Pytest</span>
+        <span class="chip">Git</span>
+      </div>
+      <div class="proj-title">Multi-Step Analytics Agent (Spring 2026)</div>
+      <div class="proj-sub">LangGraph state machine over LangChain SQL and chart tools, extending the WhoozCooking RAG into self-service KPI queries with SQL safety, eval harness, and CI-ready discipline.</div>
+      <ul class="proj-feats">
+        <li>SQL safety guard: DML rejected, SELECT-only, single-statement enforced.</li>
+        <li>12-query evaluation harness benchmarked against ground-truth SQL.</li>
+        <li>Pytest smoke tests on planner, tool node, and routing logic.</li>
+        <li>Streamlit demo, full README, fully version-controlled in Git.</li>
+      </ul>
+      <div class="proj-artifacts">AI data-analysis tooling &middot; Production code discipline.</div>
+    </div>
+  </div>
+
+  <div class="closer">
+    <strong>Both repos:</strong> SQL data modeling, governance, version-controlled code, AI-tool surface. The shape the JD asks for, in two concrete builds.
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cccis</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - STAKEHOLDER MAP -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Cross-functional metrics + stakeholder communication</div>
+    <div class="h1">One analytical layer. <span class="ser">Many platform consumers.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD calls out cross-functional metrics and stakeholder communication. The translation muscle below is the same one I ran at WhoozCooking and IST; the audience labels swap to fit CCC's auto-claims platform consumers.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#1A56DB" stroke="#1A56DB"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">One curated</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">layer.</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Insurance Carriers</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Claims throughput + accuracy</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Product</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Adoption + feature KPIs</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Repair Facilities</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Cycle time + workflow</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Claims Operations</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">SLA + bottlenecks</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Pricing Analytics</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Severity + trend modeling</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Data Science Org</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Curated training datasets</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance read the same Power BI semantic layer in weekly reviews. KPI definitions (LTV, ARPU, retention) lived in one place; same numbers showed up everywhere.</p>
+      <p><strong>IST Management, six months.</strong> 1,000+ daily Salesforce service-request records. Reconciliation logic, integrity rules, audit reporting. Operational stakeholder collaboration on workflow and SLA tracking.</p>
+      <p class="pull">Pick the metric owner per metric. That saves more meetings than any model does.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/cccis</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #1A56DB; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Where I am, what I bring, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      Re-applying with new evidence since April: WhoozCooking and IST both wrapped with measured outcomes; Spring 2026 LangChain agent extends my AI tooling muscle into production-quality code. The deck is the version of that fit, in 60 seconds.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to Chicago relocation; Hybrid Green St works. F-1 OPT plus STEM extension carries 36 months post-graduation. CCC's H-1B history (198 LCAs FY22-24, near-100 percent USCIS approval) is one of the reasons CCC has been the top-of-list Chicago employer in my pipeline since April.</p>
+      </div>
+      <div class="col">
+        <h3>Beyond the stack</h3>
+        <p>2023 India patent on chronic-disease classification (90 percent accuracy on IR sensor signal) &mdash; analytical rigor that survived external review and converted to issued IP. The same instinct CCC's auto-claims platform rewards: take an analytical problem from messy data to a thing that ships.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>Twenty minutes on the screening call. Happy to walk through the IST Salesforce validation framework, the WhoozCooking Power BI loop, or the Spring 2026 LangChain agent on a screen share. The deck is here so the call doesn't have to be.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Priyanka5317/">github.com/Priyanka5317</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/cccis">priyanka-m.vercel.app/ref/cccis</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

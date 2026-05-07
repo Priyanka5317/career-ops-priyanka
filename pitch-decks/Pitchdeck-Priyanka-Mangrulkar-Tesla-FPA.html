@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Tesla FP&A Business Operations Analyst Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.5in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #cc0000; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 44pt; line-height: 1.1; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #cc0000; }
+  .s1 .hook { font-size: 15pt; line-height: 1.4; color: #334155; max-width: 8.5in; margin-bottom: 28pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #cc0000; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Three-step motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #cc0000; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #cc0000; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Production proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #cc0000; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #cc0000; }
+
+  /* SLIDE 4 - Project showcase */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .proj-grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.4in;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35in;
+  }
+  .s4 .proj-card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    border-top: 4pt solid #cc0000;
+    padding: 14pt 20pt 16pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .s4 .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin-bottom: 12pt;
+  }
+  .s4 .chip {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .5pt;
+    color: #cc0000;
+    background: #FCE7E7;
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    border: .5pt solid #F4B5B5;
+  }
+  .s4 .proj-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21pt;
+    color: #0F172A;
+    margin-bottom: 6pt;
+    line-height: 1.1;
+  }
+  .s4 .proj-sub {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12pt;
+  }
+  .s4 .proj-feats { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .s4 .proj-feats li {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+    padding-left: 12pt;
+    margin-bottom: 5pt;
+    position: relative;
+  }
+  .s4 .proj-feats li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6pt;
+    width: 4pt;
+    height: 4pt;
+    background: #cc0000;
+    border-radius: 1pt;
+  }
+  .s4 .proj-artifacts {
+    margin-top: 12pt;
+    padding-top: 9pt;
+    border-top: 1pt dotted #CBD5E1;
+    font-size: 9pt;
+    color: #64748B;
+    font-style: italic;
+  }
+  .s4 .closer {
+    position: absolute;
+    bottom: .55in; left: .55in; right: .55in;
+    background: #FCE7E7;
+    border-left: 3pt solid #cc0000;
+    padding: 12pt 16pt;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s4 .closer strong { color: #cc0000; font-weight: 600; }
+
+  /* SLIDE 5 - Subgroup rotation map */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #cc0000; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #cc0000; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #cc0000; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      KPI analysis. Financial models.<br>
+      <em>Cross-functional initiative ownership at Tesla scale.</em>
+    </div>
+    <div class="hook">
+      Six slides on why this FP&A Business Operations Analyst role is the build I want to do at Tesla, and why 14 months of finance-partnered KPI ownership plus a VBA + Excel reporting engine that lifted accuracy 40% and cut prep 50% is the production proof for it.
+    </div>
+    <div class="role-line">
+      <strong>Analyst, FP&amp;A Business Operations</strong> &middot; Tesla &middot; Job 237333 &middot; Palo Alto / Fremont / Austin
+    </div>
+    <div class="jd-echo" style="margin-top: 24pt; max-width: 9in;">
+      What the role does, in the JD's own words: analyze KPIs (revenue, cost of sales, OpEx, CapEx), develop financial models and decision-making tools, guide planning and resource management, identify initiatives for improvement of Tesla's financial outlook, and lead cross-functional execution with leadership.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - THREE-STEP MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The role's central job</div>
+    <div class="h1">Three motions. <span class="ser">One Tesla Finance loop.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      KPI inputs (revenue, COGS, OpEx, CapEx) on the left. Financial modeling and decision-making tools in the middle. Strategic insights, planning, and cross-functional initiative ownership on the right. Same arc I have been running on operational and product datasets at IST and WhoozCooking, just on a different P&L.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1: KPI Inputs -->
+        <rect x="0" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="90" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Revenue + COGS</text>
+        <text x="90" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">+ OpEx + CapEx</text>
+        <text x="90" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#cc0000" letter-spacing="1.2">KPI INPUTS</text>
+        <text x="90" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Source data from operations,</text>
+        <text x="90" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">manufacturing, sales, energy,</text>
+        <text x="90" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">engineering subgroups.</text>
+
+        <line x1="183" y1="97" x2="218" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="218,97 211,93 211,101" fill="#94A3B8"/>
+
+        <!-- Step 2: Modeling (highlighted) -->
+        <rect x="221" y="40" width="200" height="115" rx="6" fill="#cc0000" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="321" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Financial Models +</text>
+        <text x="321" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Decision-Making Tools</text>
+        <text x="321" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#F4B5B5" letter-spacing="1.2">THE BUILD</text>
+        <text x="321" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">Excel + VBA, scenario analysis,</text>
+        <text x="321" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">forecasting, actual-vs-plan,</text>
+        <text x="321" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">variance, reporting integrity.</text>
+
+        <line x1="424" y1="97" x2="459" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="459,97 452,93 452,101" fill="#94A3B8"/>
+
+        <!-- Step 3: Strategic insights -->
+        <rect x="462" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="552" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Strategic Insights +</text>
+        <text x="552" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Initiative Execution</text>
+        <text x="552" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#cc0000" letter-spacing="1.2">EXECUTION</text>
+        <text x="552" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Leadership reviews, planning,</text>
+        <text x="552" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">headcount + investment</text>
+        <text x="552" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">approvals, cross-functional drive.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#cc0000" letter-spacing="1.5">PROOF AT IST MANAGEMENT</text>
+        <text x="0" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">+40% reporting accuracy. -50% prep time.</text>
+        <text x="0" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">Actual-vs-plan, variance, and trend analyses on service volumes, labor utilization, and processing costs.</text>
+
+        <text x="0" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#cc0000" letter-spacing="1.5">PROOF AT WHOOZCOOKING</text>
+        <text x="0" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">Partnered finance + product on KPI definition (LTV, retention, conversion, revenue) + forecasting inputs</text>
+        <text x="0" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">for quarterly planning. Initiative I led: A/B test variant lifted week-2 retention 12%.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The JD describes a three-motion role: pull the KPI inputs, build the models and tools, drive insights through to cross-functional execution.</p>
+      <p>That is the same arc I have been running for 14 months -- on operational data at IST and product / finance data at WhoozCooking. Tesla scale, different P&L.</p>
+      <p class="punchline">The leverage is in the model that survives the next quarter, not the one that ships the current one.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - PRODUCTION PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">What I have shipped, in three categories</div>
+    <div class="h1">Excel + financial modeling. <span class="ser">Variance + forecasting. Cross-functional impact.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD's three load-bearing asks for the FP&A Analyst. Each card below is one of those, in production form, with the metrics that earned the bullet.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">Excel + financial modeling</div>
+      <div class="ttl">VBA Reporting Engine at IST + Finance Templates</div>
+      <div class="body-text">VBA-enabled Excel reporting framework integrating SQL and Oracle data sources with macros, pivot tables, validation logic, and drill-down templates. Standardized KPI definitions, refresh logic, and reporting integrity rules across finance and operations stakeholders.</div>
+      <div class="metric">+40% KPI accuracy. -50% weekly reporting time.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Variance + forecasting</div>
+      <div class="ttl">Actual-vs-Plan Analyses + Quarterly Planning Inputs</div>
+      <div class="body-text">At IST: actual-vs-plan, trend, and variance analyses on service volumes, labor utilization, and processing costs to support workload forecasting, staffing decisions, and operational planning across 1,000+ daily transactional records. At WhoozCooking: forecasting inputs partnered with finance for quarterly planning cycles.</div>
+      <div class="metric">Source of truth for ops + finance reviews.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Cross-functional impact</div>
+      <div class="ttl">Initiative Identification + Execution at WhoozCooking</div>
+      <div class="body-text">Co-defined LTV, retention, conversion, and revenue KPIs with finance, product, and marketing. Led initiative for retention improvement: cohort A/B test on onboarding flow with chi-squared significance verification. Variant became the default after the analysis.</div>
+      <div class="metric">+12% week-2 retention. 3 product decisions.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - PROJECT SHOWCASE -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">Portfolio projects</div>
+    <div class="h1">A VBA + Excel reporting framework. <span class="ser">A SQL + Power BI revenue dashboard.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The Excel-Based Reporting Automation is the closest single-build match to the JD's "developing financial models and decision-making tools" line. The E-Commerce DB build is the SQL data-modeling and Power BI revenue-dashboards proof.
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <!-- Project 1: Excel-Based Reporting Automation -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">Excel</span>
+        <span class="chip">VBA</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Oracle</span>
+        <span class="chip">Macros</span>
+        <span class="chip">Pivot Tables</span>
+      </div>
+      <div class="proj-title">Excel-Based Business Reporting Automation</div>
+      <div class="proj-sub">VBA-enabled Excel reporting framework integrating SQL and Oracle data sources with macros, pivot tables, and validation logic. Real-time KPIs across finance and operations teams.</div>
+      <ul class="proj-feats">
+        <li>Macros, pivot tables, and validation logic delivering real-time KPIs to finance and operations leadership.</li>
+        <li>Standardized templates, refresh logic, and drill-down views for analyst and executive users.</li>
+        <li>Metric definitions and reconciliation logic to maintain reporting integrity across stakeholders.</li>
+        <li>+40% KPI accuracy and -50% weekly reporting time after rollout.</li>
+      </ul>
+      <div class="proj-artifacts">Financial models + decision-making tools &middot; Same shape as the JD's primary build ask.</div>
+    </div>
+
+    <!-- Project 2: E-Commerce DB & Analytics System -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">SQL Server</span>
+        <span class="chip">Oracle</span>
+        <span class="chip">Power BI (DAX)</span>
+        <span class="chip">Stored Procedures</span>
+        <span class="chip">Indexing</span>
+      </div>
+      <div class="proj-title">E-Commerce Database &amp; Analytics System</div>
+      <div class="proj-sub">15-table normalized relational schema with composite indexing, partitioning, and stored procedures; Power BI dashboards with DAX measures for revenue, customer-segment, and inventory KPIs.</div>
+      <ul class="proj-feats">
+        <li>15-table normalized schema for customers, products, orders, fulfillment.</li>
+        <li>Triggers and stored procedures automating ingestion, validation, transformation.</li>
+        <li>50% query-latency reduction on 1M+ row revenue and order workloads.</li>
+        <li>DAX measures for revenue, customer-segment, and inventory KPIs.</li>
+      </ul>
+      <div class="proj-artifacts">SQL data modeling &middot; Revenue + KPI dashboards &middot; Reusable analytical assets.</div>
+    </div>
+  </div>
+
+  <div class="closer">
+    <strong>Both repos:</strong> Excel-Based Reporting Automation covers the financial modeling + decision-making tool shape the JD names first. E-Commerce DB covers the SQL plus revenue-dashboards pattern for KPI analysis on revenue and cost of sales.
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - SUBGROUP ROTATION MAP -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Tesla Finance subgroups</div>
+    <div class="h1">Five subgroups. <span class="ser">One rotation path. One curated learning loop.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD specifically calls out that Tesla encourages rotation across subgroups for high performers. The translation muscle is the same one I ran across product / marketing / finance loops at WhoozCooking and operations / customer-side at IST -- the audience labels swap, the discipline transfers.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#cc0000" stroke="#cc0000"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">FP&amp;A</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">Analyst</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="180" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="400" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Corporate Finance</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Consolidated planning + reporting</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Energy Finance</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Megapack + Powerwall + Solar</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Engineering Finance</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Vehicle programs + R&amp;D</text>
+        </g>
+        <g>
+          <rect x="110" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="180" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Manufacturing Finance</text>
+          <text x="180" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Factory cost + capacity</text>
+        </g>
+        <g>
+          <rect x="330" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="400" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Sales / Marketing / Service</text>
+          <text x="400" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Customer-facing P&amp;L</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance read the same Power BI semantic layer in weekly reviews. KPI definitions lived in one place; same numbers showed up everywhere.</p>
+      <p><strong>IST Management, six months.</strong> Operations, customer-side, and leadership consumed the same monthly reporting framework. Reporting accuracy lifted 40% by standardizing the metrics, not the slides.</p>
+      <p class="pull">Rotate the subgroup, keep the discipline. The metric owner is the metric, not the org chart.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #cc0000; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Why this role stands out, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      Tesla Finance is described as lean, dynamic, and embedded in daily operations. That is the build I want to do: financial modeling, KPI analysis, and cross-functional initiative ownership at a scale where the model actually moves a number on the company P&L.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Why it stands out</h3>
+        <p>The JD describes the work I have already been doing at smaller scale -- KPI analysis, financial modeling, leadership reporting, cross-functional execution -- inside a finance org that rotates high performers across five subgroups. The model + impact + rotation combination is what I envision doing for the next several years.</p>
+      </div>
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to relocation to Palo Alto, Fremont, or Austin. M.S. Information Systems wraps May 2026; available for full-time start immediately after. India patent on signal classification (Patent No. 202321031953) for the analytical-rigor signal.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>Twenty minutes on the screening call. Happy to walk through the IST VBA reporting engine, the WhoozCooking finance partnership loop, or the Excel-Based Reporting Automation framework on a screen share at your convenience.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Priyanka5317/">github.com/Priyanka5317</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/tesla">priyanka-m.vercel.app/ref/tesla</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

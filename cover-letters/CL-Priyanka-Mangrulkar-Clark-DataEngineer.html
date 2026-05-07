@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Cover Letter (Clark Construction Data Engineer)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: letter; margin: 0; }
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.35;
+    color: #1a1a1a;
+    width: 8.5in; margin: 0 auto;
+    padding: .55in .75in; background: #fff;
+  }
+  .hdr { text-align: center; border-bottom: 1.5pt solid #1c3360; padding-bottom: 6pt; margin-bottom: 14pt; }
+  .hdr h1 { font-size: 17pt; font-weight: 700; letter-spacing: .3pt; margin-bottom: 3pt; }
+  .hdr .ct { font-size: 9.5pt; color: #444; }
+  .hdr a { color: #1c3360; text-decoration: none; }
+  .sep { margin: 0 4pt; color: #bbb; }
+  .date { margin-bottom: 10pt; }
+  .addr { margin-bottom: 10pt; }
+  .salut { margin-bottom: 8pt; }
+  p { margin-bottom: 8pt; text-align: left; }
+  .sign { margin-top: 12pt; }
+  .sign .name { font-weight: 700; }
+  @media print { body { padding: .55in .75in; } a { color: #000; } }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Priyanka Mangrulkar</h1>
+  <div class="ct">
+    Boston, MA &middot; Open to McLean VA Onsite |
+    <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a>
+    <span class="sep">|</span>
+    <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">LinkedIn</a>
+    <span class="sep">|</span>
+    <a href="https://priyanka-m.vercel.app/ref/clark">Portfolio</a>
+  </div>
+</div>
+
+<div class="date">May 6, 2026</div>
+
+<div class="addr">
+  Clark Construction Group &mdash; Data Operations<br>
+  Data Engineer (R5022600)<br>
+  McLean, VA
+</div>
+
+<div class="salut">Hi Clark Data Operations team,</div>
+
+<p>The JD describes the Data Engineer as the person who builds the data backbone -- end-to-end pipelines from source systems into the warehouse, transformation logic that cleans and enriches data, automated validation that keeps the source of truth accurate, and schema work that keeps storage navigable. Across two consecutive Boston co-ops and a Spring 2026 platform launch, I have run that exact arc, and PodcastIQ uses the JD's named stack (Python, SQL, Airflow, dbt) end to end.</p>
+
+<p>The pipeline-build muscle is most direct on PodcastIQ. I shipped it from MVP through GA in Spring 2026: Apache Airflow ingest from YouTube Transcript API, dbt models for SQL transformations, a Snowflake schema with 768-dimensional vector embeddings, and a semantic-search layer via Snowflake Cortex AI at sub-5-second p95 latency across 12,000+ searchable segments. The whole thing is open-source on GitHub (github.com/Priyanka5317/PodcastIQ), version-controlled with smoke tests and CI workflow patterns. That is the JD's "build and monitor end-to-end data pipelines" line in production form on Clark's exact tooling.</p>
+
+<p>The transformation-and-validation discipline came from WhoozCooking. I built end-to-end ETL on Python plus AWS Glue plus Apache Airflow into Redshift, with multi-source ingestion across application APIs and transactional sources, watermark-based incremental loads, and SNS failure alerts. Data-processing latency cut 50%. Wrote and maintained transformation logic in Python and SQL to clean, structure, and enrich behavioral and transactional data into star-schema feature tables for downstream BI consumption. Added row-count assertions, null-rate alerts, and chi-squared significance tests on cohort distributions; that combination caught a Glue partition mis-write within 24 hours of deployment.</p>
+
+<p>The "ensure the source of truth remains accurate" line is the IST Management core. I owned automated validation across the Salesforce CRM through reconciliation checks, integrity rules, discrepancy resolution, and audit reporting on 1,000+ daily transactional records. Replaced manual file drops with self-sustaining SQL extraction pipelines through Power Query, PivotTables, VBA, and Macros; reporting accuracy lifted 40% and prep time cut 50%. The SQL muscle (T-SQL, MySQL, Oracle, Redshift, Snowflake, BigQuery, complex joins, window functions, aggregations) is daily-use today.</p>
+
+<p>On the named ramp items. AWS is daily-use; Azure / GCP map one-to-one on the cloud-warehouse + storage + orchestration layer, so the ramp is days. Spark is a "significant plus" gap; the Airflow + dbt muscle on PodcastIQ ports cleanly to distributed-computing patterns. PostgreSQL / MySQL / NoSQL exposure is in coursework and academic projects rather than production, but the relational-database concepts (normalized schema, indexing, partitioning, stored procedures) are direct from the E-Commerce DB build.</p>
+
+<p>Resume attached. Portfolio at <a href="https://priyanka-m.vercel.app/ref/clark">priyanka-m.vercel.app/ref/clark</a>. M.S. Information Systems at Northeastern wraps May 2026; available immediately after. Open to relocation to McLean for the onsite role. Happy to walk through the PodcastIQ build, the WhoozCooking ETL loop, or the IST validation framework on a 15-minute screen at your convenience.</p>
+
+<div class="sign">
+  Thanks for reading,<br><br>
+  <span class="name">Priyanka Mangrulkar</span>
+</div>
+
+</body>
+</html>

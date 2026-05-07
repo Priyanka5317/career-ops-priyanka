@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Amazon NATS BIE Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.5in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #1A56DB; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 44pt; line-height: 1.1; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #1A56DB; }
+  .s1 .hook { font-size: 15pt; line-height: 1.4; color: #334155; max-width: 8.5in; margin-bottom: 28pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #1A56DB; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Three-step motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #1A56DB; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Production proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #1A56DB; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #1A56DB; }
+
+  /* SLIDE 4 - Project showcase */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .proj-grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.4in;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35in;
+  }
+  .s4 .proj-card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    border-top: 4pt solid #1A56DB;
+    padding: 14pt 20pt 16pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .s4 .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin-bottom: 12pt;
+  }
+  .s4 .chip {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .5pt;
+    color: #1A56DB;
+    background: #EFF6FF;
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    border: .5pt solid #BFDBFE;
+  }
+  .s4 .proj-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21pt;
+    color: #0F172A;
+    margin-bottom: 6pt;
+    line-height: 1.1;
+  }
+  .s4 .proj-sub {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12pt;
+  }
+  .s4 .proj-feats { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .s4 .proj-feats li {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+    padding-left: 12pt;
+    margin-bottom: 5pt;
+    position: relative;
+  }
+  .s4 .proj-feats li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6pt;
+    width: 4pt;
+    height: 4pt;
+    background: #1A56DB;
+    border-radius: 1pt;
+  }
+  .s4 .proj-artifacts {
+    margin-top: 12pt;
+    padding-top: 9pt;
+    border-top: 1pt dotted #CBD5E1;
+    font-size: 9pt;
+    color: #64748B;
+    font-style: italic;
+  }
+  .s4 .closer {
+    position: absolute;
+    bottom: .55in; left: .55in; right: .55in;
+    background: #EFF6FF;
+    border-left: 3pt solid #1A56DB;
+    padding: 12pt 16pt;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s4 .closer strong { color: #1A56DB; font-weight: 600; }
+
+  /* SLIDE 5 - Translation */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #1A56DB; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #1A56DB; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #1A56DB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      Capacity, route, and forecast signals in.<br>
+      <em>Decisions out.</em>
+    </div>
+    <div class="hook">
+      Six slides on how my recent work maps to the role's central job: build the BI layer that powers Amazon's outbound transportation network.
+    </div>
+    <div class="role-line">
+      <strong>Business Intelligence Engineer</strong> &middot; North America Transportation Services &middot; Job ID 10409448
+    </div>
+    <div class="jd-echo" style="margin-top: 24pt; max-width: 9in;">
+      What the role does, in the JD's own words: dashboards that surface capacity constraints, route performance, forecast accuracy, and operational bottlenecks. Curated datasets that feed AI/ML for demand forecasting and route optimization.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/amazon-nats</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - THREE-STEP MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The role's central job</div>
+    <div class="h1">Three motions. <span class="ser">One transportation analytical layer.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      Operational signals on the left. Curated, modeled datasets in the middle. Dashboards plus AI/ML feature contracts on the right. Same arc I owned at WhoozCooking, on Amazon's stack.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1: Operational signals -->
+        <rect x="0" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="90" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Operational</text>
+        <text x="90" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Signals</text>
+        <text x="90" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">SOURCES</text>
+        <text x="90" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Capacity, route, lane, hub</text>
+        <text x="90" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">throughput. Multi-source</text>
+        <text x="90" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">via AWS Glue + Airflow.</text>
+
+        <line x1="183" y1="97" x2="218" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="218,97 211,93 211,101" fill="#94A3B8"/>
+
+        <!-- Step 2: Curated analytical layer (highlighted) -->
+        <rect x="221" y="40" width="200" height="115" rx="6" fill="#1A56DB" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="321" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Curated Analytical</text>
+        <text x="321" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Datasets</text>
+        <text x="321" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#BFDBFE" letter-spacing="1.2">THE BUILD</text>
+        <text x="321" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">Star-schema on Redshift;</text>
+        <text x="321" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">SQL transformations,</text>
+        <text x="321" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">documented schemas, Git.</text>
+
+        <line x1="424" y1="97" x2="459" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="459,97 452,93 452,101" fill="#94A3B8"/>
+
+        <!-- Step 3: Dashboards + AI/ML -->
+        <rect x="462" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#1A56DB" stroke-width="1.5"/>
+        <text x="552" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Dashboards +</text>
+        <text x="552" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">AI/ML Features</text>
+        <text x="552" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#1A56DB" letter-spacing="1.2">CONSUMPTION</text>
+        <text x="552" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Power BI; demand</text>
+        <text x="552" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">forecasting + route</text>
+        <text x="552" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">optimization models.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">OUTCOME AT WHOOZCOOKING</text>
+        <text x="0" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">50 percent reduction in data-processing latency.</text>
+        <text x="0" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">End-to-end Glue + Airflow + Redshift + Power BI loop became the source of truth for cross-functional teams.</text>
+
+        <text x="0" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#1A56DB" letter-spacing="1.5">SUPPORTING WORK</text>
+        <text x="0" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">A/B test on onboarding (chi-squared significant) lifted week-2 retention 12 percent.</text>
+        <text x="0" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">Patent-issued sensor data pipeline from raw signal to 90 percent classifier accuracy.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The JD describes a three-motion role: ingest operational transportation signals, build the curated analytical layer on top, power dashboards and AI/ML feature contracts from it.</p>
+      <p>That is the same arc I owned at WhoozCooking, on the same Amazon stack: Redshift, AWS Glue, Apache Airflow, Power BI. The transportation domain is new; the loop is not.</p>
+      <p class="punchline">The leverage is the curated layer. The domain on top is what changes.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/amazon-nats</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - PRODUCTION PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">What I have shipped, in three categories</div>
+    <div class="h1">ETL pipelines. <span class="ser">Dashboards. Statistical methods.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD's three pillars for the BIE. Each card below is one of those, in production form, on the same Amazon stack the role lists.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">ETL pipelines</div>
+      <div class="ttl">Glue + Airflow + Redshift at WhoozCooking</div>
+      <div class="body-text">End-to-end ELT in Python plus AWS Glue plus Apache Airflow plus Redshift. Multi-source ingestion, scheduled DAGs with retries and watermarking, S3 raw and staged layers feeding the warehouse.</div>
+      <div class="metric">50 percent reduction in data-processing latency.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Dashboards + data modeling</div>
+      <div class="ttl">Star-Schema and Power BI for Stakeholders</div>
+      <div class="body-text">Architected Redshift star-schema with fact and dim tables for retention, onboarding, and KPI analytics. Power BI dashboards as weekly source of truth for product, engineering, and GTM. Tableau on telemetry data at Team Maverick (avionics).</div>
+      <div class="metric">Three onboarding decisions shipped from one dashboard.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Statistical methods</div>
+      <div class="ttl">A/B Testing, Chi-Squared, Mixed-Effects</div>
+      <div class="body-text">Cohort A/B testing with chi-squared significance and logistic regression for churn drivers at WhoozCooking. Kaplan-Meier survival curves and linear mixed-effects (driver as random effect) for tire-degradation forecasting in the F1 Race Strategy project.</div>
+      <div class="metric">12 percent retention lift; 25 percent backtested pit-strategy gain.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/amazon-nats</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - PROJECT SHOWCASE -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">Portfolio projects</div>
+    <div class="h1">Two builds in the role's exact shape. <span class="ser">Operational forecasting and SQL data modeling.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The first card is the closest analog I have to "route performance and forecast accuracy on streaming operational signals." The second is the data-modeling muscle, on a relational schema bigger than most starter projects.
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <!-- Project 1: F1 Race Strategy -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">R Shiny</span>
+        <span class="chip">Kaplan-Meier</span>
+        <span class="chip">Mixed-Effects</span>
+        <span class="chip">Time-Series</span>
+        <span class="chip">Tidyverse</span>
+        <span class="chip">Git</span>
+      </div>
+      <div class="proj-title">Formula 1 Race Strategy &mdash; Tire Forecasting</div>
+      <div class="proj-sub">An R Shiny app that fuses lap data, weather, and tire telemetry into a live tire-degradation forecast usable mid-race. Shape maps cleanly onto route-performance and capacity forecasts at NATS.</div>
+      <ul class="proj-feats">
+        <li>Kaplan-Meier survival curves on tire wear; censored where stints ended early.</li>
+        <li>Time-series decomposition for seasonal degradation patterns by compound.</li>
+        <li>Linear mixed-effects with driver as random effect to absorb style variance.</li>
+        <li>Backtested 25 percent improvement in pit-strategy success rate.</li>
+      </ul>
+      <div class="proj-artifacts">Live telemetry &middot; Mid-event forecasting &middot; Operational decision loop.</div>
+    </div>
+
+    <!-- Project 2: E-Commerce Database & Analytics -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">MySQL</span>
+        <span class="chip">SQL Server</span>
+        <span class="chip">Triggers</span>
+        <span class="chip">Stored Procs</span>
+        <span class="chip">Power BI (DAX)</span>
+      </div>
+      <div class="proj-title">E-Commerce Database &amp; Analytics System</div>
+      <div class="proj-sub">15-table normalized relational schema with composite indexing, partitioning, and stored procedures. Advanced SQL across rollup, cube, and CTEs; Power BI semantic layer on top for revenue and inventory dashboards.</div>
+      <ul class="proj-feats">
+        <li>15-table normalized schema for customers, products, orders, and fulfillment.</li>
+        <li>Triggers and stored procedures automating ingestion, validation, transformation.</li>
+        <li>50 percent query-latency reduction on 1M+ row analytical workloads.</li>
+        <li>Real-time revenue and inventory dashboards in Power BI with DAX measures.</li>
+      </ul>
+      <div class="proj-artifacts">Schema design &middot; Performance tuning &middot; Reusable analytical assets.</div>
+    </div>
+  </div>
+
+  <div class="closer">
+    <strong>Both repos:</strong> structured datasets, version-controlled assets, dashboards on top. The two patterns the JD asks for, in two concrete builds.
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/amazon-nats</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - STAKEHOLDER MAP -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Cross-functional collaboration</div>
+    <div class="h1">One analytical layer. <span class="ser">Many NATS consumers.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD calls out collaboration with cross-functional teams on analytical requirements. The translation muscle below is the same one I ran at WhoozCooking, with the audience labels swapped for a transportation context.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#1A56DB" stroke="#1A56DB"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">One analytical</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">layer.</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Capacity Planning</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Constraint forecasts</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">AI / ML Science</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Curated training datasets</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Network Design</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Lane and hub modeling</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Operations</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Bottleneck detection</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Finance</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Cost-per-route attribution</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Program Management</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Forecast-accuracy reviews</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, engineering, and GTM teams all read the same Power BI dashboards in weekly reviews. KPI definitions lived in one place; same numbers showed up everywhere.</p>
+      <p><strong>Team Maverick, twelve months.</strong> Avionics telemetry analysis with cross-functional engineering teams. Tableau dashboards drove a 10 percent power-consumption reduction; predictive models cut testing iterations 15 percent.</p>
+      <p class="pull">Pick the metric owner per metric. That saves more meetings than any model does.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/amazon-nats</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #1A56DB; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Where I am, what I bring, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      The role's stack and central work map cleanly onto eight months of recent production experience. The deck is the version of that fit, in 60 seconds.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to all three locations; Bellevue first preference, Arlington and Tempe both work. F1 OPT now, H-1B-ready May 2026 with Amazon as preferred sponsor. M.S. Information Systems, Northeastern, May 2026.</p>
+      </div>
+      <div class="col">
+        <h3>Beyond the stack</h3>
+        <p>2023 India patent on chronic-disease classification from raw IR sensor signal (90 percent diagnostic accuracy). Forecasting muscle from the F1 Race Strategy project. Statistical methods named in the JD (t-tests, chi-squared, A/B) all from real work.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>Twenty minutes. Happy to walk through the WhoozCooking Glue + Airflow + Redshift pipeline, the F1 forecasting build, or the patent prototype on a screen share.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Priyanka5317/">github.com/Priyanka5317</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/amazon-nats">priyanka-m.vercel.app/ref/amazon-nats</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>

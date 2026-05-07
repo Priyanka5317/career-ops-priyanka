@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka Mangrulkar - Tesla Data Analyst, People Systems Analytics Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body {
+    font-family: Calibri, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    background: #FAFAF7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in; height: 8.5in;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+    background: #FAFAF7;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .num { position: absolute; bottom: .35in; right: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: 1pt; }
+  .footline { position: absolute; bottom: .35in; left: .55in; font-size: 9pt; color: #94A3B8; letter-spacing: .3pt; }
+  .footline a { color: #94A3B8; text-decoration: none; }
+  .ser { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .jd-echo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11pt;
+    color: #64748B;
+    line-height: 1.5;
+  }
+  .jd-echo::before {
+    content: "";
+    display: inline-block;
+    width: 16pt; height: 1pt;
+    background: #D97706;
+    vertical-align: middle;
+    margin-right: 8pt;
+    margin-bottom: 2pt;
+  }
+
+  /* SLIDE 1 - Cover */
+  .s1 .wrap { position: absolute; top: 1.5in; left: .9in; right: .9in; }
+  .s1 .name { font-size: 11pt; color: #cc0000; letter-spacing: 3pt; text-transform: uppercase; margin-bottom: 22pt; }
+  .s1 .title { font-size: 44pt; line-height: 1.1; font-weight: 400; color: #0F172A; letter-spacing: -.5pt; margin-bottom: 24pt; }
+  .s1 .title em { font-style: italic; color: #cc0000; }
+  .s1 .hook { font-size: 15pt; line-height: 1.4; color: #334155; max-width: 8.5in; margin-bottom: 28pt; }
+  .s1 .role-line { font-size: 11pt; color: #64748B; border-left: 2pt solid #cc0000; padding-left: 12pt; line-height: 1.5; }
+  .s1 .role-line strong { color: #0F172A; font-weight: 600; }
+
+  /* SLIDE 2 - Three-step motion */
+  .s2 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .eyebrow { font-size: 10pt; color: #cc0000; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; }
+  .h1 { font-size: 28pt; line-height: 1.15; font-weight: 400; color: #0F172A; max-width: 9.5in; }
+  .s2 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 6.4in 1fr; gap: .5in; align-items: start; }
+  .s2 .diagram { width: 100%; height: auto; }
+  .s2 .right p { font-size: 12pt; line-height: 1.55; color: #334155; margin-bottom: 14pt; }
+  .s2 .right .punchline { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #cc0000; border-top: 1pt solid #CBD5E1; padding-top: 14pt; margin-top: 4pt; }
+
+  /* SLIDE 3 - Production proof */
+  .s3 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s3 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16pt; }
+  .s3 .card { background: #FFFFFF; border: 1pt solid #E2E8F0; padding: 18pt 20pt; display: flex; flex-direction: column; }
+  .s3 .card .tag { font-size: 9pt; color: #cc0000; letter-spacing: 1.5pt; text-transform: uppercase; font-weight: 700; margin-bottom: 8pt; }
+  .s3 .card .ttl { font-family: Georgia, serif; font-size: 16pt; color: #0F172A; line-height: 1.2; margin-bottom: 10pt; }
+  .s3 .card .body-text { font-size: 10pt; color: #475569; line-height: 1.55; flex: 1; }
+  .s3 .card .metric { margin-top: 10pt; padding-top: 8pt; border-top: 1pt dotted #CBD5E1; font-family: Georgia, serif; font-style: italic; font-size: 10.5pt; color: #cc0000; }
+
+  /* SLIDE 4 - Project showcase */
+  .s4 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s4 .proj-grid {
+    position: absolute;
+    top: 2.7in; left: .55in; right: .55in; bottom: 1.4in;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35in;
+  }
+  .s4 .proj-card {
+    background: #FFFFFF;
+    border: 1pt solid #E2E8F0;
+    border-top: 4pt solid #cc0000;
+    padding: 14pt 20pt 16pt;
+    display: flex;
+    flex-direction: column;
+  }
+  .s4 .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+    margin-bottom: 12pt;
+  }
+  .s4 .chip {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .5pt;
+    color: #cc0000;
+    background: #FCE7E7;
+    padding: 3pt 8pt;
+    border-radius: 10pt;
+    border: .5pt solid #F4B5B5;
+  }
+  .s4 .proj-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21pt;
+    color: #0F172A;
+    margin-bottom: 6pt;
+    line-height: 1.1;
+  }
+  .s4 .proj-sub {
+    font-size: 10pt;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12pt;
+  }
+  .s4 .proj-feats { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .s4 .proj-feats li {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+    padding-left: 12pt;
+    margin-bottom: 5pt;
+    position: relative;
+  }
+  .s4 .proj-feats li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6pt;
+    width: 4pt;
+    height: 4pt;
+    background: #cc0000;
+    border-radius: 1pt;
+  }
+  .s4 .proj-artifacts {
+    margin-top: 12pt;
+    padding-top: 9pt;
+    border-top: 1pt dotted #CBD5E1;
+    font-size: 9pt;
+    color: #64748B;
+    font-style: italic;
+  }
+  .s4 .closer {
+    position: absolute;
+    bottom: .55in; left: .55in; right: .55in;
+    background: #FCE7E7;
+    border-left: 3pt solid #cc0000;
+    padding: 12pt 16pt;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #0F172A;
+  }
+  .s4 .closer strong { color: #cc0000; font-weight: 600; }
+
+  /* SLIDE 5 - Stakeholder map */
+  .s5 .header { position: absolute; top: .7in; left: .55in; right: .55in; }
+  .s5 .body { position: absolute; top: 3.0in; left: .55in; right: .55in; bottom: .9in; display: grid; grid-template-columns: 5.4in 1fr; gap: .5in; }
+  .s5 .map { width: 100%; height: auto; }
+  .s5 .right p { font-size: 11.5pt; line-height: 1.6; color: #334155; margin-bottom: 14pt; }
+  .s5 .right p strong { color: #0F172A; font-weight: 600; }
+  .s5 .right .pull { font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: #cc0000; margin-top: 8pt; padding-top: 12pt; border-top: 1pt solid #CBD5E1; }
+
+  /* SLIDE 6 - Closing */
+  .s6 .wrap { position: absolute; top: 1.0in; left: .9in; right: .9in; }
+  .s6 .h1 { font-size: 36pt; line-height: 1.15; font-weight: 400; color: #0F172A; margin-bottom: 8pt; max-width: 8.5in; }
+  .s6 .h1 .ser { font-family: Georgia, serif; font-style: italic; }
+  .s6 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32pt; margin-bottom: 36pt; margin-top: 30pt; }
+  .s6 .col h3 { font-size: 9pt; color: #cc0000; letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 10pt; font-weight: 700; }
+  .s6 .col p { font-size: 11pt; line-height: 1.55; color: #334155; }
+  .s6 .sig { border-top: 1pt solid #CBD5E1; padding-top: 18pt; font-size: 10.5pt; color: #475569; line-height: 1.6; }
+  .s6 .sig .name { font-family: Georgia, serif; font-size: 14pt; color: #0F172A; margin-bottom: 4pt; }
+  .s6 .sig a { color: #cc0000; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 - COVER -->
+<section class="slide s1">
+  <div class="wrap">
+    <div class="name">Priyanka Mangrulkar</div>
+    <div class="title">
+      People data with the upstream-gap discipline<br>
+      <em>of operational data.</em>
+    </div>
+    <div class="hook">
+      Six slides on why Tesla People Analytics is the role I want to do, and why an Employee Retention SQL + survival-analysis project that lifted churn detection 20%, plus 14 months of upstream-gap-discipline on 1,000+ daily Salesforce records, is the production proof for it.
+    </div>
+    <div class="role-line">
+      <strong>Data Analyst, People Systems Analytics</strong> &middot; Tesla &middot; Job 257306 &middot; Palo Alto / Fremont / Austin
+    </div>
+    <div class="jd-echo" style="margin-top: 24pt; max-width: 9in;">
+      What the role does, in the JD's own words: build reporting models on KPIs, design data models for quality and consistency, recognize patterns to define gaps in upstream systems and drive change to close them, and ensure successful integration with downstream systems.
+    </div>
+  </div>
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">01 / 06</div>
+</section>
+
+<!-- SLIDE 2 - THREE-STEP MOTION -->
+<section class="slide s2">
+  <div class="header">
+    <div class="eyebrow">The role's central job</div>
+    <div class="h1">Upstream gaps. <span class="ser">Curated layer. Downstream trust.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      Workday + ATS + recruiting tools on the left. SQL data models, validation tests, and reporting on the right. The leverage in the middle: pattern-match upstream gaps before they pollute downstream consumers. Same arc I have been running on Salesforce CRM at IST.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="diagram" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Step 1: Upstream sources -->
+        <rect x="0" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="90" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Upstream People</text>
+        <text x="90" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Systems</text>
+        <text x="90" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#cc0000" letter-spacing="1.2">SOURCES</text>
+        <text x="90" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Workday, ATS, recruiting</text>
+        <text x="90" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">tools, performance reviews,</text>
+        <text x="90" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">headcount + tenure data.</text>
+
+        <line x1="183" y1="97" x2="218" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="218,97 211,93 211,101" fill="#94A3B8"/>
+
+        <!-- Step 2: Curated layer + gap discipline (highlighted) -->
+        <rect x="221" y="40" width="200" height="115" rx="6" fill="#cc0000" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="321" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Curated Models +</text>
+        <text x="321" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#FFFFFF">Gap Discipline</text>
+        <text x="321" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#F4B5B5" letter-spacing="1.2">THE BUILD</text>
+        <text x="321" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">SQL data models, validation,</text>
+        <text x="321" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">integrity rules, automated</text>
+        <text x="321" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#FFFFFF">tests, documented KPIs.</text>
+
+        <line x1="424" y1="97" x2="459" y2="97" stroke="#94A3B8" stroke-width="1.2"/>
+        <polygon points="459,97 452,93 452,101" fill="#94A3B8"/>
+
+        <!-- Step 3: Downstream consumers -->
+        <rect x="462" y="40" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="552" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Recruiting + HR</text>
+        <text x="552" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0F172A">Decision Loops</text>
+        <text x="552" y="106" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#cc0000" letter-spacing="1.2">CONSUMPTION</text>
+        <text x="552" y="125" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">Tableau / Power BI dashboards,</text>
+        <text x="552" y="138" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">hiring trends, retention,</text>
+        <text x="552" y="151" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#475569">attrition early warning.</text>
+
+        <line x1="0" y1="220" x2="630" y2="220" stroke="#E2E8F0" stroke-width="1"/>
+        <text x="0" y="245" font-family="Calibri, sans-serif" font-size="10" fill="#cc0000" letter-spacing="1.5">PROOF AT IST MANAGEMENT</text>
+        <text x="0" y="268" font-family="Calibri, sans-serif" font-size="14" fill="#0F172A" font-weight="600">+40% reporting accuracy by catching gaps upstream.</text>
+        <text x="0" y="290" font-family="Calibri, sans-serif" font-size="11" fill="#64748B">Reconciliation checks, integrity rules, audit reporting on 1,000+ daily Salesforce service requests.</text>
+
+        <text x="0" y="328" font-family="Calibri, sans-serif" font-size="10" fill="#cc0000" letter-spacing="1.5">PROOF FOR PEOPLE-ANALYTICS DOMAIN</text>
+        <text x="0" y="350" font-family="Calibri, sans-serif" font-size="11" fill="#475569">Employee Retention Analysis: nested SQL + CTE pipelines on attrition trends by tenure and</text>
+        <text x="0" y="368" font-family="Calibri, sans-serif" font-size="11" fill="#475569">department; survival analysis improved churn detection 20%.</text>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p>The JD describes a three-motion role: pull from upstream people systems, build the curated layer with rigorous data tests, deliver trustworthy downstream reports.</p>
+      <p>The leverage is in the middle. A clean Tableau dashboard built on inconsistent Workday data is worse than no dashboard. Catch the gap at the integrity-rule layer.</p>
+      <p class="punchline">Pattern-match the upstream gap. Walk it back to the source. Drive the fix with the system admin, not the reader.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">02 / 06</div>
+</section>
+
+<!-- SLIDE 3 - PRODUCTION PROOF -->
+<section class="slide s3">
+  <div class="header">
+    <div class="eyebrow">What I have shipped, in three categories</div>
+    <div class="h1">SQL + data modeling. <span class="ser">Upstream-gap discipline. Stakeholder-ready dashboards.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD's three load-bearing asks for the People Systems Data Analyst. Each card below is one of those, in production form, with a metric that earned the bullet.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="tag">SQL + data modeling</div>
+      <div class="ttl">Employee Retention Analysis (Survival Models)</div>
+      <div class="body-text">Engineered nested SQL queries and CTE-based pipelines to analyze attrition trends by tenure and department. Built model-ready feature sets across employee tenure cohorts and role bands. Applied survival analysis and early-warning logic to identify high-risk exit periods.</div>
+      <div class="metric">+20% churn detection. People-analytics shape on JD's stack.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Upstream-gap discipline</div>
+      <div class="ttl">IST Salesforce DQ Framework</div>
+      <div class="body-text">Owned data-quality validation across the Salesforce CRM through reconciliation checks, integrity rules, discrepancy resolution, and audit reporting. Recognized patterns to define gaps in upstream feeds and drove change with system admins and end users to close them.</div>
+      <div class="metric">+40% reporting accuracy. -50% prep time.</div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Stakeholder-ready dashboards</div>
+      <div class="ttl">WhoozCooking Power BI Semantic Layer</div>
+      <div class="body-text">Built product-centric Power BI semantic layer with documented KPI definitions and validation logic. Adopted by leadership as cross-functional source of truth in weekly business reviews; trained data users on the layer through rollout. Same product-centric data shape the JD opens with.</div>
+      <div class="metric">Cross-functional source of truth. Adopted at rollout.</div>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">03 / 06</div>
+</section>
+
+<!-- SLIDE 4 - PROJECT SHOWCASE -->
+<section class="slide s4">
+  <div class="header">
+    <div class="eyebrow">Portfolio projects</div>
+    <div class="h1">An HR-shape SQL + survival-analysis build. <span class="ser">A SQL + Power BI data-model build.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      Employee Retention Analysis is the closest single-build match to the JD's domain: SQL + relational data + KPI analysis on people data. E-Commerce DB is the data-modeling proof for "design, build, maintain data models to ensure quality, consistency, and accessibility."
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <!-- Project 1: Employee Retention Analysis -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">SQL</span>
+        <span class="chip">CTEs</span>
+        <span class="chip">Window Functions</span>
+        <span class="chip">Survival Analysis</span>
+        <span class="chip">Tableau</span>
+      </div>
+      <div class="proj-title">Employee Retention Analysis</div>
+      <div class="proj-sub">Direct people-systems-analytics shape on the JD's exact SQL + visualization stack. The closest project on my resume to your domain.</div>
+      <ul class="proj-feats">
+        <li>Nested SQL queries and CTE-based pipelines analyzing attrition trends by tenure and department.</li>
+        <li>Model-ready feature sets across employee tenure cohorts and role bands.</li>
+        <li>Survival analysis and early-warning logic identifying high-risk exit periods; churn detection +20%.</li>
+        <li>Dashboard views prioritizing retention actions and monitoring workforce stability trends.</li>
+      </ul>
+      <div class="proj-artifacts">HR-analytics in production form &middot; SQL + survival models &middot; Stakeholder-ready dashboards.</div>
+    </div>
+
+    <!-- Project 2: E-Commerce DB & Analytics System -->
+    <div class="proj-card">
+      <div class="proj-stack">
+        <span class="chip">SQL Server</span>
+        <span class="chip">Oracle</span>
+        <span class="chip">Power BI (DAX)</span>
+        <span class="chip">Stored Procedures</span>
+        <span class="chip">Indexing</span>
+      </div>
+      <div class="proj-title">E-Commerce Database &amp; Analytics System</div>
+      <div class="proj-sub">15-table normalized relational schema with composite indexing, partitioning, stored procedures; Power BI dashboards with DAX measures for revenue, customer-segment, and inventory KPIs.</div>
+      <ul class="proj-feats">
+        <li>15-table normalized schema for customers, products, orders, fulfillment.</li>
+        <li>Triggers and stored procedures automating ingestion, validation, transformation.</li>
+        <li>50% query-latency reduction on 1M+ row workloads; data freshness improved 30%.</li>
+        <li>Power BI semantic layer for cross-functional KPI consumption.</li>
+      </ul>
+      <div class="proj-artifacts">SQL data modeling &middot; Operational KPI dashboards &middot; Reusable assets.</div>
+    </div>
+  </div>
+
+  <div class="closer">
+    <strong>Both repos:</strong> Employee Retention covers the HR-domain shape on Tesla's SQL + visualization stack. E-Commerce DB covers the data-modeling-and-quality pattern the JD names for ensuring quality, consistency, and accessibility.
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">04 / 06</div>
+</section>
+
+<!-- SLIDE 5 - STAKEHOLDER MAP -->
+<section class="slide s5">
+  <div class="header">
+    <div class="eyebrow">Cross-functional surface</div>
+    <div class="h1">One People Analytics layer. <span class="ser">Six Recruiting + HR consumers.</span></div>
+    <div class="jd-echo" style="margin-top: 12pt; max-width: 9.5in;">
+      The JD calls out work directly with engineers on system improvements, integration with downstream systems, and effective communication to non-technical audiences. The audience labels swap to fit Tesla's Recruiting and HR surface; the translation muscle is the same one I ran across product / marketing / finance at WhoozCooking.
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="left">
+      <svg class="map" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="290" cy="190" rx="118" ry="56" fill="#cc0000" stroke="#cc0000"/>
+        <text x="290" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">People</text>
+        <text x="290" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FFFFFF">Analytics</text>
+
+        <line x1="225" y1="148" x2="120" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="134" x2="290" y2="56" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="148" x2="460" y2="80" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="225" y1="232" x2="120" y2="300" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="290" y1="246" x2="290" y2="320" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="355" y1="232" x2="460" y2="300" stroke="#94A3B8" stroke-width="1"/>
+
+        <g>
+          <rect x="50" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Recruiting Team</text>
+          <text x="120" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Hiring trends + funnel KPIs</text>
+        </g>
+        <g>
+          <rect x="220" y="30" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="53" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">HR Business Partners</text>
+          <text x="290" y="69" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Headcount + retention</text>
+        </g>
+        <g>
+          <rect x="390" y="55" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="78" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">People Engineers</text>
+          <text x="460" y="94" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">System improvements</text>
+        </g>
+        <g>
+          <rect x="50" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="120" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Hiring Managers</text>
+          <text x="120" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Time-to-fill + funnel views</text>
+        </g>
+        <g>
+          <rect x="220" y="295" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="290" y="318" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">System Admins</text>
+          <text x="290" y="334" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Workday + ATS upstream</text>
+        </g>
+        <g>
+          <rect x="390" y="275" width="140" height="50" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="460" y="298" text-anchor="middle" font-family="Calibri, sans-serif" font-size="12" fill="#0F172A" font-weight="600">Exec + Leadership</text>
+          <text x="460" y="314" text-anchor="middle" font-family="Calibri, sans-serif" font-size="9" fill="#64748B">Strategy + variance reads</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="right">
+      <p><strong>WhoozCooking, eight months.</strong> Product, marketing, and finance read the same Power BI semantic layer in weekly reviews. Same numbers showed up everywhere; KPI definitions lived in one place.</p>
+      <p><strong>IST Management, six months.</strong> Reconciliation logic, integrity rules, audit reporting on 1,000+ daily Salesforce records. Coordinated with system admins and end users to close upstream gaps.</p>
+      <p class="pull">The metric owner per metric. The system admin per upstream gap. That is the whole job.</p>
+    </div>
+  </div>
+
+  <div class="footline">priyanka-m.vercel.app/ref/tesla</div>
+  <div class="num">05 / 06</div>
+</section>
+
+<!-- SLIDE 6 - CLOSING -->
+<section class="slide s6">
+  <div class="wrap">
+    <div class="eyebrow" style="font-size: 11pt; letter-spacing: 2.5pt; color: #cc0000; text-transform: uppercase; margin-bottom: 14pt; font-weight: 700;">Closing</div>
+    <div class="h1">Why this role stands out, <span class="ser">and what I am asking for.</span></div>
+    <div class="jd-echo" style="margin-top: 10pt; max-width: 8.5in; margin-bottom: 30pt;">
+      Tesla's People Analytics team is described as embedded in Recruiting & HR, contributing to decisions across the company, and custom-building tools to derive insight. That is the build I want to do: people data with the upstream-gap discipline of operational data.
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Why it stands out</h3>
+        <p>The JD's framing -- product-centric data, rigorous data tests, recognize patterns to define gaps in upstream systems -- is exactly the discipline I have been running for 14 months on operational data, applied to people data. The Employee Retention Analysis is the closest analogue I have already built.</p>
+      </div>
+      <div class="col">
+        <h3>Where I am</h3>
+        <p>Boston, Massachusetts. Open to relocation to Palo Alto, Fremont, or Austin. M.S. Information Systems wraps May 2026; available immediately after. India patent on signal classification (Patent No. 202321031953) for the first-principles analytical-rigor signal.</p>
+      </div>
+      <div class="col">
+        <h3>The ask</h3>
+        <p>Twenty minutes on the screening call. Happy to walk through the Employee Retention SQL + survival-analysis build, the IST upstream-gap framework, or the WhoozCooking semantic-layer adoption on a screen share at your convenience.</p>
+      </div>
+    </div>
+
+    <div class="sig">
+      <div class="name">Priyanka Mangrulkar</div>
+      <a href="mailto:mangrulkar.p@northeastern.edu">mangrulkar.p@northeastern.edu</a> &nbsp;&middot;&nbsp;
+      <a href="https://www.linkedin.com/in/priyanka-mangrulkar/">linkedin.com/in/priyanka-mangrulkar</a> &nbsp;&middot;&nbsp;
+      <a href="https://github.com/Priyanka5317/">github.com/Priyanka5317</a> &nbsp;&middot;&nbsp;
+      <a href="https://priyanka-m.vercel.app/ref/tesla">priyanka-m.vercel.app/ref/tesla</a>
+    </div>
+  </div>
+
+  <div class="num">06 / 06</div>
+</section>
+
+</body>
+</html>
